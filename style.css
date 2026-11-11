@@ -1966,16 +1966,7 @@ body {
 
 /* --- GOOGLE SHEETS SYNC STATUS --- */
 .sync-status-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--bg-subtle);
-    border: 1px solid var(--border-hairline);
-    border-radius: 999px;
-    padding: 5px 11px;
-    font-size: 0.66rem;
-    font-weight: 600;
-    color: var(--text-secondary);
+    display: none !important;
 }
 
 .sync-dot {

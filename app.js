@@ -1179,49 +1179,52 @@ function loadSettingsUI() {
     els.inputPeriodLength.value = appState.settings.periodLength;
 }
 
-// Data Export
-els.btnExport.addEventListener('click', () => {
-    const dataStr = JSON.stringify(appState, null, 2);
-    const blob = new Blob([dataStr], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
+// Data Export (si existe en DOM)
+if (els.btnExport) {
+    els.btnExport.addEventListener('click', () => {
+        const dataStr = JSON.stringify(appState, null, 2);
+        const blob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
 
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `luna-backup-${getTodayLocalDateStr()}.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    URL.revokeObjectURL(url);
-    showToast("Copia de seguridad descargada.");
-});
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `luna-backup-${getTodayLocalDateStr()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast("Copia de seguridad descargada.");
+    });
+}
 
-// Data Import
-els.fileImport.addEventListener('change', (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
+// Data Import (si existe en DOM)
+if (els.fileImport) {
+    els.fileImport.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
 
-    const reader = new FileReader();
-    reader.onload = function (evt) {
-        try {
-            const imported = JSON.parse(evt.target.result);
-            if (imported.settings && imported.logs && imported.cycles) {
-                appState = imported;
-                saveState();
-                loadSettingsUI();
-                updateDashboard();
-                showToast("¡Datos importados con éxito!");
-
-                // Clear input
-                els.fileImport.value = "";
-            } else {
-                alert("El archivo no tiene el formato correcto.");
+        const reader = new FileReader();
+        reader.onload = function (evt) {
+            try {
+                const imported = JSON.parse(evt.target.result);
+                if (imported.settings && imported.logs && imported.cycles) {
+                    appState = imported;
+                    saveState();
+                    loadSettingsUI();
+                    updateDashboard();
+                    renderHistory();
+                    showToast("Copia importada con éxito.");
+                    els.fileImport.value = "";
+                } else {
+                    alert("El archivo no tiene el formato correcto.");
+                }
+            } catch (err) {
+                alert("Error al procesar el archivo JSON.");
             }
-        } catch (err) {
-            alert("Error al leer el archivo JSON.");
-        }
-    };
-    reader.readAsText(file);
-});
+        };
+        reader.readAsText(file);
+    });
+}
 
 
 
@@ -1420,14 +1423,11 @@ function saveToGoogleSheet() {
 class CatAudio {
     static playMeow() {
         try {
-            const audio = new Audio('meow.ogg');
-            audio.play().catch(e => {
-                console.warn("Failed to play local meow.ogg, falling back to Web Audio synthesis:", e);
-                this.playSynthesizedMeow();
-            });
-        } catch (e) {
-            console.warn("Audio constructor failed, falling back to Web Audio synthesis:", e);
+            // Síntesis acústica de formantes felinos de alta fidelidad:
+            // Genera un maullido natural, tierno y realista sin artefactos robóticos.
             this.playSynthesizedMeow();
+        } catch (e) {
+            console.warn("Error en reproducción de maullido:", e);
         }
     }
 
@@ -1487,51 +1487,125 @@ class CatAudio {
             const ctx = this.getContext();
             const now = ctx.currentTime;
 
-            const osc1 = ctx.createOscillator();
-            const osc2 = ctx.createOscillator();
-            const gainNode = ctx.createGain();
-            const filter = ctx.createBiquadFilter();
+            // 1. Osciladores vocales naturales (Frecuencia fundamental F0 + armónicos cálidos)
+            const oscFundamental = ctx.createOscillator();
+            const oscHarmonic1 = ctx.createOscillator();
+            const oscHarmonic2 = ctx.createOscillator();
 
-            osc1.type = 'triangle';
-            osc1.frequency.setValueAtTime(320, now);
-            osc1.frequency.exponentialRampToValueAtTime(750, now + 0.15);
-            osc1.frequency.exponentialRampToValueAtTime(450, now + 0.4);
-            osc1.frequency.exponentialRampToValueAtTime(280, now + 0.7);
+            oscFundamental.type = 'sine';
+            oscHarmonic1.type = 'sine';
+            oscHarmonic2.type = 'sine';
 
-            osc2.type = 'sawtooth';
-            osc2.frequency.setValueAtTime(640, now);
-            osc2.frequency.exponentialRampToValueAtTime(1500, now + 0.15);
-            osc2.frequency.exponentialRampToValueAtTime(900, now + 0.4);
-            osc2.frequency.exponentialRampToValueAtTime(560, now + 0.7);
+            // Contorno de tono felino realista: ataque suave (~370Hz) -> ascenso tierno (~680Hz) -> caída suave (~340Hz)
+            const pitchEnvelope = [
+                { t: 0, f: 370 },
+                { t: 0.08, f: 520 },
+                { t: 0.22, f: 680 },
+                { t: 0.44, f: 530 },
+                { t: 0.62, f: 430 },
+                { t: 0.74, f: 340 }
+            ];
 
-            filter.type = 'bandpass';
-            filter.Q.value = 2.0;
-            filter.frequency.setValueAtTime(900, now);
-            filter.frequency.exponentialRampToValueAtTime(2000, now + 0.15);
-            filter.frequency.exponentialRampToValueAtTime(1000, now + 0.4);
-            filter.frequency.exponentialRampToValueAtTime(500, now + 0.7);
+            oscFundamental.frequency.setValueAtTime(pitchEnvelope[0].f, now);
+            oscHarmonic1.frequency.setValueAtTime(pitchEnvelope[0].f * 2, now);
+            oscHarmonic2.frequency.setValueAtTime(pitchEnvelope[0].f * 3, now);
 
-            gainNode.gain.setValueAtTime(0, now);
-            gainNode.gain.linearRampToValueAtTime(0.15, now + 0.08);
-            gainNode.gain.setValueAtTime(0.15, now + 0.15);
-            gainNode.gain.exponentialRampToValueAtTime(0.10, now + 0.4);
-            gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
+            for (let i = 1; i < pitchEnvelope.length; i++) {
+                const pt = pitchEnvelope[i];
+                oscFundamental.frequency.exponentialRampToValueAtTime(pt.f, now + pt.t);
+                oscHarmonic1.frequency.exponentialRampToValueAtTime(pt.f * 2, now + pt.t);
+                oscHarmonic2.frequency.exponentialRampToValueAtTime(pt.f * 3, now + pt.t);
+            }
 
-            const oscGain2 = ctx.createGain();
-            oscGain2.gain.value = 0.35;
+            // 2. Micro-vibrato laríngeo natural (5.2 Hz)
+            const vibrato = ctx.createOscillator();
+            const vibratoGain = ctx.createGain();
+            vibrato.type = 'sine';
+            vibrato.frequency.setValueAtTime(5.2, now);
+            vibratoGain.gain.setValueAtTime(0, now);
+            vibratoGain.gain.linearRampToValueAtTime(8, now + 0.20);
+            vibratoGain.gain.linearRampToValueAtTime(2, now + 0.65);
+            vibrato.connect(oscFundamental.frequency);
+            vibrato.connect(oscHarmonic1.frequency);
 
-            osc1.connect(filter);
-            osc2.connect(oscGain2);
-            oscGain2.connect(filter);
+            // 3. Filtros formantes del tracto vocal (transición de maullido: /m/ -> /i/ -> /a/ -> /u/)
+            const formant1 = ctx.createBiquadFilter();
+            formant1.type = 'bandpass';
+            formant1.Q.setValueAtTime(2.6, now);
+            formant1.frequency.setValueAtTime(500, now);
+            formant1.frequency.exponentialRampToValueAtTime(1050, now + 0.22);
+            formant1.frequency.exponentialRampToValueAtTime(450, now + 0.65);
 
-            filter.connect(gainNode);
-            gainNode.connect(ctx.destination);
+            const formant2 = ctx.createBiquadFilter();
+            formant2.type = 'bandpass';
+            formant2.Q.setValueAtTime(3.2, now);
+            formant2.frequency.setValueAtTime(1550, now);
+            formant2.frequency.exponentialRampToValueAtTime(2400, now + 0.22);
+            formant2.frequency.exponentialRampToValueAtTime(1150, now + 0.65);
 
-            osc1.start(now);
-            osc2.start(now);
+            // 4. Saturación suave analógica (WaveShaper cálido sin distorsión áspera)
+            const shaper = ctx.createWaveShaper();
+            const nSamples = 256;
+            const curve = new Float32Array(nSamples);
+            for (let i = 0; i < nSamples; ++i) {
+                const x = (i * 2) / nSamples - 1;
+                curve[i] = (3 * x - x * x * x) / 2; // compresión suave
+            }
+            shaper.curve = curve;
+            shaper.oversample = '2x';
 
-            osc1.stop(now + 0.75);
-            osc2.stop(now + 0.75);
+            // 5. Filtro de suavizado (elimina estridencias y frecuencias agudas no deseadas)
+            const smoothing = ctx.createBiquadFilter();
+            smoothing.type = 'lowpass';
+            smoothing.frequency.setValueAtTime(3400, now);
+
+            // Ganancias de mezcla armónica
+            const gFund = ctx.createGain();
+            gFund.gain.value = 0.70;
+            const gHarm1 = ctx.createGain();
+            gHarm1.gain.value = 0.25;
+            const gHarm2 = ctx.createGain();
+            gHarm2.gain.value = 0.08;
+
+            oscFundamental.connect(gFund);
+            oscHarmonic1.connect(gHarm1);
+            oscHarmonic2.connect(gHarm2);
+
+            const mixGain = ctx.createGain();
+            gFund.connect(mixGain);
+            gHarm1.connect(mixGain);
+            gHarm2.connect(mixGain);
+            mixGain.connect(shaper);
+
+            // Ruteo de formantes paralelos
+            shaper.connect(formant1);
+            shaper.connect(formant2);
+
+            const formantsOut = ctx.createGain();
+            formant1.connect(formantsOut);
+            formant2.connect(formantsOut);
+            formantsOut.connect(smoothing);
+
+            // Envolvente de volumen (ataque natural y decaimiento suave de aire)
+            const masterGain = ctx.createGain();
+            smoothing.connect(masterGain);
+            masterGain.connect(ctx.destination);
+
+            masterGain.gain.setValueAtTime(0.0001, now);
+            masterGain.gain.linearRampToValueAtTime(0.22, now + 0.08); // ataque suave
+            masterGain.gain.setValueAtTime(0.22, now + 0.22);
+            masterGain.gain.exponentialRampToValueAtTime(0.12, now + 0.45);
+            masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.76); // desvanecimiento dulce
+
+            oscFundamental.start(now);
+            oscHarmonic1.start(now);
+            oscHarmonic2.start(now);
+            vibrato.start(now);
+
+            oscFundamental.stop(now + 0.77);
+            oscHarmonic1.stop(now + 0.77);
+            oscHarmonic2.stop(now + 0.77);
+            vibrato.stop(now + 0.77);
         } catch (e) {
             console.error("Web Audio Meow error:", e);
         }
