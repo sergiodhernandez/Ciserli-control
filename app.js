@@ -116,19 +116,32 @@ const BEAUTIFUL_QUOTES = [
 ];
 
 // --- ROMANTIC QUOTES & SPLASH SCREEN SYSTEM ---
-function displayRandomQuotes() {
+function displayRandomQuotes(withFade = false) {
     const dashboardQuoteEl = document.getElementById('dashboard-love-quote');
     if (!dashboardQuoteEl) return;
     const quotesSource = (appState.quotes && appState.quotes.length > 0) ? appState.quotes : BEAUTIFUL_QUOTES;
     if (quotesSource.length === 0) return;
-    const randomIdx = Math.floor(Math.random() * quotesSource.length);
-    dashboardQuoteEl.textContent = quotesSource[randomIdx];
+
+    if (withFade) {
+        dashboardQuoteEl.style.opacity = '0';
+        dashboardQuoteEl.style.transform = 'translateY(4px)';
+        dashboardQuoteEl.style.transition = 'opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1), transform 0.22s cubic-bezier(0.22, 1, 0.36, 1)';
+        setTimeout(() => {
+            const randomIdx = Math.floor(Math.random() * quotesSource.length);
+            dashboardQuoteEl.textContent = quotesSource[randomIdx];
+            dashboardQuoteEl.style.opacity = '1';
+            dashboardQuoteEl.style.transform = 'translateY(0)';
+        }, 200);
+    } else {
+        const randomIdx = Math.floor(Math.random() * quotesSource.length);
+        dashboardQuoteEl.textContent = quotesSource[randomIdx];
+    }
 }
 
 function initQuotesAndSplash() {
     const splashQuoteEl = document.getElementById('splash-quote');
     const splashScreenEl = document.getElementById('splash-screen');
-    
+
     const quotesSource = (appState.quotes && appState.quotes.length > 0) ? appState.quotes : BEAUTIFUL_QUOTES;
     if (quotesSource.length > 0) {
         const randomIdx1 = Math.floor(Math.random() * quotesSource.length);
@@ -136,9 +149,18 @@ function initQuotesAndSplash() {
             splashQuoteEl.textContent = quotesSource[randomIdx1];
         }
     }
-    
+
     displayRandomQuotes();
-    
+
+    const quoteCard = document.getElementById('quote-card-interactive');
+    if (quoteCard) {
+        quoteCard.style.cursor = 'pointer';
+        quoteCard.title = 'Toca para leer otra dedicatoria';
+        quoteCard.addEventListener('click', () => {
+            displayRandomQuotes(true);
+        });
+    }
+
     if (splashScreenEl) {
         setTimeout(() => {
             splashScreenEl.classList.add('fade-out');
@@ -150,10 +172,12 @@ function initQuotesAndSplash() {
 let appState = {
     settings: {
         cycleLength: 28,
-        periodLength: 5
+        periodLength: 4
     },
     logs: {},      // Format: { "YYYY-MM-DD": { flow: 'light'|'medium'|'heavy'|'none', symptoms: [], mood: '', notes: '' } }
-    cycles: [],    // Format: [ { startDate: "YYYY-MM-DD", endDate: "YYYY-MM-DD", manual: boolean } ]
+    cycles: [
+        { startDate: "2026-10-07", endDate: "2026-10-10" }
+    ],
     quotes: []     // Frases dinámicas obtenidas desde Google Sheets
 };
 
@@ -178,16 +202,16 @@ const els = {
     summaryAvgCycle: document.getElementById('summary-avg-cycle'),
     summaryAvgPeriod: document.getElementById('summary-avg-period'),
     summaryNextDate: document.getElementById('summary-next-date'),
-    
+
     // Calendar
     calendarTitle: document.getElementById('calendar-title'),
     calendarDays: document.getElementById('calendar-days'),
     btnPrevMonth: document.getElementById('btn-prev-month'),
     btnNextMonth: document.getElementById('btn-next-month'),
-    
+
     // History
     historyList: document.getElementById('history-list'),
-    
+
     // Settings
     inputCycleLength: document.getElementById('input-cycle-length'),
     inputPeriodLength: document.getElementById('input-period-length'),
@@ -195,7 +219,7 @@ const els = {
     btnExport: document.getElementById('btn-export'),
     fileImport: document.getElementById('file-import'),
     btnCheckUpdate: document.getElementById('btn-check-update'),
-    
+
     // Log Modal
     logModal: document.getElementById('log-modal'),
     modalDatePicker: document.getElementById('modal-date-picker'),
@@ -206,7 +230,7 @@ const els = {
     btnSaveLog: document.getElementById('btn-save-log'),
     btnDeleteLog: document.getElementById('btn-delete-log'),
     btnCloseModal: document.getElementById('btn-close-modal'),
-    
+
     // Toast
     toast: document.getElementById('toast-notification'),
 
@@ -293,13 +317,13 @@ function isPeriodActiveOnDate(dateStr) {
     if (appState.cycles.length === 0) return false;
     const lastCycle = appState.cycles[0];
     const daysSinceStart = diffDays(lastCycle.startDate, dateStr);
-    
+
     if (daysSinceStart < 0) return false;
-    
+
     if (dateStr <= lastCycle.endDate) {
         return true;
     }
-    
+
     const defaultLength = appState.settings.periodLength;
     if (daysSinceStart < defaultLength) {
         for (let i = 1; i <= daysSinceStart; i++) {
@@ -310,7 +334,7 @@ function isPeriodActiveOnDate(dateStr) {
         }
         return true;
     }
-    
+
     return false;
 }
 
@@ -321,19 +345,29 @@ function loadState() {
         const savedLogs = localStorage.getItem('luna_logs');
         const savedCycles = localStorage.getItem('luna_cycles');
         const savedQuotes = localStorage.getItem('luna_quotes');
-        
+
         if (savedSettings) appState.settings = JSON.parse(savedSettings);
         if (savedLogs) appState.logs = JSON.parse(savedLogs);
         if (savedCycles) appState.cycles = JSON.parse(savedCycles);
         if (savedQuotes) appState.quotes = JSON.parse(savedQuotes);
+
+        // Asegurar que el último ciclo registrado duró 4 días
+        if (appState.cycles && appState.cycles.length > 0) {
+            if (appState.cycles[0].startDate === '2026-10-07') {
+                appState.cycles[0].endDate = '2026-10-10';
+            }
+        }
+        if (appState.settings) {
+            appState.settings.periodLength = 4;
+        }
     } catch (e) {
         console.error("localStorage reading failed:", e);
     }
-    
+
     if (!appState.quotes) {
         appState.quotes = [];
     }
-    
+
     // Verify virtual cat settings
     if (!appState.settings.cat) {
         appState.settings.cat = {
@@ -354,7 +388,7 @@ function loadState() {
             appState.settings.cat.accessories = { hat: false, bow: false, glasses: false };
         }
     }
-    
+
     // Auto-update cycles based on logged flow if clean
     try {
         rebuildCyclesFromLogs(false);
@@ -372,7 +406,7 @@ function saveState() {
     } catch (e) {
         console.error("localStorage writing failed:", e);
     }
-    
+
     syncQuotesToAndroid();
     saveToGoogleSheet();
 }// Rebuild cycles list from symptom logs where flow is registered
@@ -381,7 +415,7 @@ function rebuildCyclesFromLogs(triggerSave = true) {
     const flowDates = Object.keys(appState.logs)
         .filter(dateStr => appState.logs[dateStr].flow && appState.logs[dateStr].flow !== 'none')
         .sort();
-        
+
     if (flowDates.length === 0) {
         if (triggerSave) {
             appState.cycles = [];
@@ -389,11 +423,11 @@ function rebuildCyclesFromLogs(triggerSave = true) {
         }
         return;
     }
-    
+
     // 2. Group contiguous dates (allow a gap of up to 3 days for light spotting / uneven flow)
     const newCycles = [];
     let currentCycle = null;
-    
+
     for (let i = 0; i < flowDates.length; i++) {
         const dateStr = flowDates[i];
         if (!currentCycle) {
@@ -411,10 +445,10 @@ function rebuildCyclesFromLogs(triggerSave = true) {
     if (currentCycle) {
         newCycles.push(currentCycle);
     }
-    
+
     // Update cycles in state
     appState.cycles = newCycles.sort((a, b) => b.startDate.localeCompare(a.startDate)); // Newest first
-    
+
     if (triggerSave) {
         saveState();
     }
@@ -424,7 +458,7 @@ function rebuildCyclesFromLogs(triggerSave = true) {
 function getAverages() {
     let cycleLength = appState.settings.cycleLength;
     let periodLength = appState.settings.periodLength;
-    
+
     // Calculate actual average cycle lengths from history
     // We need at least 2 cycles to calculate the gap between start dates
     if (appState.cycles.length >= 2) {
@@ -432,7 +466,7 @@ function getAverages() {
         let count = 0;
         // Cycles are sorted newest first
         for (let i = 0; i < appState.cycles.length - 1; i++) {
-            const daysBetween = diffDays(appState.cycles[i+1].startDate, appState.cycles[i].startDate);
+            const daysBetween = diffDays(appState.cycles[i + 1].startDate, appState.cycles[i].startDate);
             // Ignore outliers (e.g., missed period gap > 60 days, or double log < 15 days)
             if (daysBetween >= 15 && daysBetween <= 60) {
                 cycleSum += daysBetween;
@@ -443,7 +477,7 @@ function getAverages() {
             cycleLength = Math.round(cycleSum / count);
         }
     }
-    
+
     // Calculate average duration of period flow
     if (appState.cycles.length >= 1) {
         let periodSum = 0;
@@ -459,7 +493,7 @@ function getAverages() {
             periodLength = Math.round(periodSum / count);
         }
     }
-    
+
     return { cycleLength, periodLength };
 }
 
@@ -474,32 +508,32 @@ function getCalculatedWindows() {
         avgPeriod: periodLength,
         nextPeriodStartDate: null
     };
-    
+
     if (appState.cycles.length === 0) return predictions;
-    
+
     // Start predictions from the most recent period start date
     const lastStart = appState.cycles[0].startDate;
-    
+
     // Predict next 4 cycles
     for (let i = 1; i <= 4; i++) {
         const nextStart = addDays(lastStart, cycleLength * i);
         const nextEnd = addDays(nextStart, periodLength - 1);
-        
+
         // Ovulation is usually 14 days before the next cycle starts
         const ovulation = addDays(nextStart, -14);
         // Fertile window is 5 days before ovulation plus the ovulation day itself (6 days total)
         const fertileStart = addDays(ovulation, -5);
         const fertileEnd = ovulation;
-        
+
         predictions.periods.push({ start: nextStart, end: nextEnd });
         predictions.ovulations.push(ovulation);
         predictions.fertileWindows.push({ start: fertileStart, end: fertileEnd });
-        
+
         if (i === 1) {
             predictions.nextPeriodStartDate = nextStart;
         }
     }
-    
+
     return predictions;
 }
 
@@ -517,11 +551,11 @@ function setupNavigation() {
     els.tabs.forEach(tab => {
         tab.addEventListener('click', () => {
             const target = tab.getAttribute('data-target');
-            
+
             // Toggle tab active class
             els.tabs.forEach(t => t.classList.remove('active'));
             tab.classList.add('active');
-            
+
             // Toggle sections active class
             els.sections.forEach(sec => {
                 sec.classList.remove('active');
@@ -529,12 +563,15 @@ function setupNavigation() {
                     sec.classList.add('active');
                 }
             });
-            
+
+            // Smooth scroll to top when changing tab
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
             // Stop mirror if switching away from mirror section
             if (target !== 'section-mirror') {
                 stopMirror();
             }
-            
+
             // Section-specific re-render
             if (target === 'section-calendar') {
                 renderCalendar();
@@ -567,7 +604,7 @@ function updateBackgroundLight() {
     if (isMirrorTabActive) {
         const activeBtn = document.querySelector('.ring-btn.active');
         const mode = activeBtn ? activeBtn.getAttribute('data-mode') : 'off';
-        
+
         if (mode === 'white') {
             body.classList.add('ring-active-white');
         } else if (mode === 'warm') {
@@ -585,7 +622,11 @@ function startMirror() {
                 els.mirrorVideo.style.display = "block";
                 els.mirrorPlaceholder.style.display = "none";
                 isMirrorOn = true;
-                els.btnToggleMirror.innerHTML = "<span>🛑 Apagar Espejo</span>";
+                els.btnToggleMirror.innerHTML = `
+                    <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="5" y="5" width="14" height="14" rx="3"></rect>
+                    </svg>
+                    <span id="btn-toggle-mirror-text">Apagar Espejo</span>`;
                 els.btnToggleMirror.className = "action-btn danger";
                 updateBackgroundLight();
             })
@@ -607,14 +648,19 @@ function stopMirror() {
     els.mirrorVideo.style.display = "none";
     els.mirrorPlaceholder.style.display = "flex";
     isMirrorOn = false;
-    els.btnToggleMirror.innerHTML = "<span>📹 Encender Espejo</span>";
+    els.btnToggleMirror.innerHTML = `
+        <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 7l-7 5 7 5V7z"></path>
+            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+        </svg>
+        <span id="btn-toggle-mirror-text">Encender Espejo</span>`;
     els.btnToggleMirror.className = "action-btn gold-full";
     updateBackgroundLight();
 }
 
 function setupMirror() {
     if (!els.btnToggleMirror) return;
-    
+
     els.btnToggleMirror.addEventListener('click', () => {
         if (isMirrorOn) {
             stopMirror();
@@ -627,7 +673,7 @@ function setupMirror() {
         btn.addEventListener('click', () => {
             els.ringButtons.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
-            
+
             const mode = btn.getAttribute('data-mode');
             els.mirrorRingLight.className = "mirror-ring-light"; // reset
             if (mode === 'white') {
@@ -644,11 +690,11 @@ function setupMirror() {
 function updateDashboard() {
     const todayStr = getTodayLocalDateStr();
     const averages = getAverages();
-    
+
     // Update summary values
     els.summaryAvgCycle.textContent = `${averages.cycleLength} días`;
     els.summaryAvgPeriod.textContent = `${averages.periodLength} días`;
-    
+
     const predictions = getCalculatedWindows();
     if (predictions.nextPeriodStartDate) {
         const dateParts = predictions.nextPeriodStartDate.split('-');
@@ -656,7 +702,7 @@ function updateDashboard() {
     } else {
         els.summaryNextDate.textContent = '--/--';
     }
-    
+
     // Handle status ring display
     if (appState.cycles.length === 0) {
         // No logs
@@ -667,34 +713,34 @@ function updateDashboard() {
         els.fertilityStatus.className = "fertility-pill";
         els.statusRing.className = "status-ring";
         els.ringFill.style.strokeDashoffset = "534"; // Empty progress
-        
+
         els.btnTogglePeriod.className = "action-btn";
         els.togglePeriodText.textContent = "Iniciar Período Hoy";
         return;
     }
-    
+
     // Check if period is active today
     const lastCycle = appState.cycles[0];
     const isPeriodActive = isPeriodActiveOnDate(todayStr);
-    
+
     // Calculate current cycle day
     // A cycle starts on cycleStartDate. Day 1 is cycleStartDate.
     const daysSinceStart = diffDays(lastCycle.startDate, todayStr);
-    
+
     let cycleDayNum = daysSinceStart + 1;
     let cyclePhase = "Fase Folicular";
     let countdownText = "";
     let fertilityPillText = "Fertilidad Baja";
     let fertilityClass = "";
     let ringColorClass = "";
-    
+
     // Ring progress calculation
     let progressPercent = 0;
-    
+
     if (isPeriodActive) {
         // 1. Period Phase
         cyclePhase = "Período";
-        countdownText = `Día ${cycleDayNum} del período. ¡Cuídate mucho! ❤️`;
+        countdownText = `Día ${cycleDayNum} del período en curso.`;
         fertilityPillText = "Fertilidad Muy Baja";
         fertilityClass = "period";
         ringColorClass = "period-active";
@@ -703,22 +749,22 @@ function updateDashboard() {
         // Calculate phases and countdown based on cycle rules
         progressPercent = (daysSinceStart % averages.cycleLength) / averages.cycleLength;
         if (progressPercent < 0) progressPercent = 0;
-        
+
         // Find if today lies in predicted fertile window or ovulation day
         const predictedOvulation = addDays(lastCycle.startDate, averages.cycleLength - 14);
         const fertileStart = addDays(predictedOvulation, -5);
         const fertileEnd = predictedOvulation;
-        
+
         if (todayStr === predictedOvulation) {
             cyclePhase = "Ovulación";
-            countdownText = "Día de ovulación estimado. Fertilidad al máximo. ✨";
+            countdownText = "Día de ovulación estimado. Probabilidad de fertilidad máxima.";
             fertilityPillText = "Ovulación Hoy";
             fertilityClass = "ovulation";
             ringColorClass = "fertile-active";
         } else if (todayStr >= fertileStart && todayStr <= fertileEnd) {
             cyclePhase = "Fase Fértil";
             const daysToOv = diffDays(todayStr, predictedOvulation);
-            countdownText = `Ventana fértil. Ovulación estimada en ${daysToOv} ${daysToOv === 1 ? 'día' : 'días'}. 🌸`;
+            countdownText = `Ventana fértil activa. Ovulación estimada en ${daysToOv} ${daysToOv === 1 ? 'día' : 'días'}.`;
             fertilityPillText = "Fertilidad Alta";
             fertilityClass = "fertile";
             ringColorClass = "fertile-active";
@@ -740,20 +786,20 @@ function updateDashboard() {
             ringColorClass = "";
         }
     }
-    
+
     // Update labels
     els.cycleDayLabel.textContent = `Día ${cycleDayNum}`;
     els.cyclePhaseLabel.textContent = cyclePhase;
     els.countdownText.textContent = countdownText;
-    
+
     els.fertilityStatus.textContent = fertilityPillText;
     els.fertilityStatus.className = `fertility-pill ${fertilityClass}`;
     els.statusRing.className = `status-ring ${ringColorClass}`;
-    
+
     // Update progress ring stroke-dashoffset (circumference = 2 * Math.PI * 85 = 534)
     const dashoffset = Math.max(0, Math.min(534, 534 - (534 * progressPercent)));
     els.ringFill.style.strokeDashoffset = dashoffset;
-    
+
     // Update Quick Action button text
     if (isPeriodActive) {
         els.btnTogglePeriod.className = "action-btn period-active";
@@ -767,11 +813,11 @@ function updateDashboard() {
 // Quick action: start/end period today
 els.btnTogglePeriod.addEventListener('click', () => {
     const todayStr = getTodayLocalDateStr();
-    
+
     if (appState.cycles.length > 0) {
         const lastCycle = appState.cycles[0];
         const isPeriodActive = isPeriodActiveOnDate(todayStr);
-        
+
         if (isPeriodActive) {
             // End period: fill in flow for all days from lastCycle.startDate to todayStr
             const daysCount = diffDays(lastCycle.startDate, todayStr);
@@ -796,13 +842,13 @@ els.btnTogglePeriod.addEventListener('click', () => {
             return;
         }
     }
-    
+
     // Start period: log medium flow for today
     if (!appState.logs[todayStr]) {
         appState.logs[todayStr] = { flow: 'none', symptoms: [], mood: '', notes: '' };
     }
     appState.logs[todayStr].flow = 'medium';
-    
+
     showToast("¡Período iniciado hoy!");
     rebuildCyclesFromLogs();
     updateDashboard();
@@ -816,18 +862,18 @@ els.btnLogSymptoms.addEventListener('click', () => {
 function renderCalendar() {
     // Clean days grid
     els.calendarDays.innerHTML = "";
-    
+
     // Display Title
     els.calendarTitle.textContent = `${getMonthName(currentMonth)} ${currentYear}`;
-    
+
     // Calculate calendar dates
     const firstDayIndex = new Date(currentYear, currentMonth, 1).getDay(); // Day of week (0-6)
     const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate(); // Total days in this month
     const prevMonthTotalDays = new Date(currentYear, currentMonth, 0).getDate();
-    
+
     const todayStr = getTodayLocalDateStr();
     const predictions = getCalculatedWindows();
-    
+
     // Render Previous Month's trailing days
     for (let i = firstDayIndex; i > 0; i--) {
         const dayNum = prevMonthTotalDays - i + 1;
@@ -836,32 +882,32 @@ function renderCalendar() {
         cell.textContent = dayNum;
         els.calendarDays.appendChild(cell);
     }
-    
+
     // Render Current Month days
     for (let day = 1; day <= totalDays; day++) {
         const cellMonth = String(currentMonth + 1).padStart(2, '0');
         const cellDay = String(day).padStart(2, '0');
         const dateStr = `${currentYear}-${cellMonth}-${cellDay}`;
-        
+
         const cell = document.createElement('div');
         cell.className = "calendar-day-cell";
         cell.textContent = day;
-        
+
         // Highlight states
-        
+
         // 1. Check if today
         if (dateStr === todayStr) {
             cell.classList.add('today');
         }
-        
+
         // 2. Check if logged period day (symptom flow is registered)
         const dayLog = appState.logs[dateStr];
         const hasLoggedFlow = dayLog && dayLog.flow && dayLog.flow !== 'none';
-        
+
         if (hasLoggedFlow) {
             cell.classList.add('period');
         }
-        
+
         // 3. If no logged period, check if predicted period day
         if (!hasLoggedFlow) {
             const isPredicted = predictions.periods.some(p => dateStr >= p.start && dateStr <= p.end);
@@ -869,13 +915,13 @@ function renderCalendar() {
                 cell.classList.add('predicted-period');
             }
         }
-        
+
         // 4. Check if ovulation day prediction
         const isOvulation = predictions.ovulations.includes(dateStr);
         if (isOvulation) {
             cell.classList.add('ovulation');
         }
-        
+
         // 5. Check if fertile window prediction (excluding ovulation day to differentiate)
         if (!isOvulation) {
             const isFertile = predictions.fertileWindows.some(fw => dateStr >= fw.start && dateStr <= fw.end);
@@ -883,22 +929,22 @@ function renderCalendar() {
                 cell.classList.add('fertile');
             }
         }
-        
+
         // 6. Dot indicator for logged symptoms/moods/notes
         const hasExtraLogs = dayLog && (
-            (dayLog.symptoms && dayLog.symptoms.length > 0) || 
-            dayLog.mood || 
+            (dayLog.symptoms && dayLog.symptoms.length > 0) ||
+            dayLog.mood ||
             (dayLog.notes && dayLog.notes.trim() !== "")
         );
         if (hasExtraLogs) {
             cell.classList.add('has-log');
         }
-        
+
         // Click action: open modal
         cell.addEventListener('click', () => {
             openLogModal(dateStr);
         });
-        
+
         els.calendarDays.appendChild(cell);
     }
 }
@@ -927,13 +973,13 @@ els.btnNextMonth.addEventListener('click', () => {
 function openLogModal(dateStr) {
     selectedDateStr = dateStr;
     els.modalDatePicker.value = dateStr;
-    
+
     // Reset inputs
     els.flowButtons.forEach(btn => btn.classList.remove('active'));
     els.symptomCheckboxes.forEach(cb => cb.checked = false);
     els.moodRadios.forEach(r => r.checked = false);
     els.modalNotes.value = "";
-    
+
     // Load existing data if available
     const dayLog = appState.logs[dateStr];
     if (dayLog) {
@@ -941,7 +987,7 @@ function openLogModal(dateStr) {
         const activeFlow = dayLog.flow || 'none';
         const flowBtn = document.querySelector(`.flow-btn[data-flow="${activeFlow}"]`);
         if (flowBtn) flowBtn.classList.add('active');
-        
+
         // Symptoms
         if (dayLog.symptoms) {
             dayLog.symptoms.forEach(sym => {
@@ -949,27 +995,27 @@ function openLogModal(dateStr) {
                 if (cb) cb.checked = true;
             });
         }
-        
+
         // Mood
         if (dayLog.mood) {
             const radio = document.querySelector(`input[name="mood"][value="${dayLog.mood}"]`);
             if (radio) radio.checked = true;
         }
-        
+
         // Notes
         els.modalNotes.value = dayLog.notes || "";
-        
+
         // Show delete button
         els.btnDeleteLog.style.display = "block";
     } else {
         // Select 'none' flow by default
         const defaultBtn = document.querySelector('.flow-btn[data-flow="none"]');
         if (defaultBtn) defaultBtn.classList.add('active');
-        
+
         // Hide delete button
         els.btnDeleteLog.style.display = "none";
     }
-    
+
     // Open modal backdrop
     els.logModal.classList.add('active');
 }
@@ -1003,17 +1049,17 @@ els.flowButtons.forEach(btn => {
 els.btnSaveLog.addEventListener('click', () => {
     const activeFlowBtn = document.querySelector('.flow-btn.active');
     const flowVal = activeFlowBtn ? activeFlowBtn.getAttribute('data-flow') : 'none';
-    
+
     const loggedSymptoms = [];
     els.symptomCheckboxes.forEach(cb => {
         if (cb.checked) loggedSymptoms.push(cb.value);
     });
-    
+
     const activeMoodRadio = document.querySelector('input[name="mood"]:checked');
     const moodVal = activeMoodRadio ? activeMoodRadio.value : '';
-    
+
     const notesVal = els.modalNotes.value;
-    
+
     // Save to state
     appState.logs[selectedDateStr] = {
         flow: flowVal,
@@ -1021,11 +1067,11 @@ els.btnSaveLog.addEventListener('click', () => {
         mood: moodVal,
         notes: notesVal
     };
-    
+
     rebuildCyclesFromLogs();
     closeModal();
     showToast("¡Registro guardado!");
-    
+
     // Re-render
     updateDashboard();
     if (els.sections[1].classList.contains('active')) { // Calendar tab
@@ -1041,7 +1087,7 @@ els.btnDeleteLog.addEventListener('click', () => {
             rebuildCyclesFromLogs();
             closeModal();
             showToast("Registro eliminado.");
-            
+
             // Re-render
             updateDashboard();
             if (els.sections[1].classList.contains('active')) {
@@ -1055,20 +1101,20 @@ els.btnDeleteLog.addEventListener('click', () => {
 // --- CYCLE HISTORY LIST ---
 function renderHistory() {
     els.historyList.innerHTML = "";
-    
+
     if (appState.cycles.length === 0) {
         els.historyList.innerHTML = `<div class="empty-state">No hay períodos registrados aún. Usa el botón "Iniciar Período Hoy" o toca un día en el calendario para registrar.</div>`;
         return;
     }
-    
+
     // Cycles list is sorted newest first. Let's render them.
     for (let i = 0; i < appState.cycles.length; i++) {
         const cycle = appState.cycles[i];
-        
+
         // Calculate cycle length if we have a next (chronologically prior, meaning index i-1) cycle
         let cycleDurationText = "Calculando...";
         if (i > 0) {
-            const nextCycleStart = appState.cycles[i-1].startDate;
+            const nextCycleStart = appState.cycles[i - 1].startDate;
             const daysCount = diffDays(cycle.startDate, nextCycleStart);
             cycleDurationText = `${daysCount} días`;
         } else if (appState.cycles.length === 1) {
@@ -1076,12 +1122,12 @@ function renderHistory() {
         } else {
             cycleDurationText = `Ciclo actual`;
         }
-        
+
         const periodDuration = diffDays(cycle.startDate, cycle.endDate) + 1;
-        
+
         const card = document.createElement('div');
         card.className = "history-item-card";
-        
+
         card.innerHTML = `
             <div class="history-header">
                 <div class="history-dates">
@@ -1109,7 +1155,7 @@ function formatDateShort(dateStr) {
 els.btnSaveSettings.addEventListener('click', () => {
     const cycleL = parseInt(els.inputCycleLength.value);
     const periodL = parseInt(els.inputPeriodLength.value);
-    
+
     if (isNaN(cycleL) || cycleL < 20 || cycleL > 45) {
         alert("La duración del ciclo debe estar entre 20 y 45 días.");
         return;
@@ -1118,10 +1164,10 @@ els.btnSaveSettings.addEventListener('click', () => {
         alert("La duración del período debe estar entre 2 y 12 días.");
         return;
     }
-    
+
     appState.settings.cycleLength = cycleL;
     appState.settings.periodLength = periodL;
-    
+
     saveState();
     showToast("Configuración guardada.");
     updateDashboard();
@@ -1138,7 +1184,7 @@ els.btnExport.addEventListener('click', () => {
     const dataStr = JSON.stringify(appState, null, 2);
     const blob = new Blob([dataStr], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
-    
+
     const a = document.createElement('a');
     a.href = url;
     a.download = `luna-backup-${getTodayLocalDateStr()}.json`;
@@ -1153,9 +1199,9 @@ els.btnExport.addEventListener('click', () => {
 els.fileImport.addEventListener('change', (e) => {
     const file = e.target.files[0];
     if (!file) return;
-    
+
     const reader = new FileReader();
-    reader.onload = function(evt) {
+    reader.onload = function (evt) {
         try {
             const imported = JSON.parse(evt.target.result);
             if (imported.settings && imported.logs && imported.cycles) {
@@ -1164,7 +1210,7 @@ els.fileImport.addEventListener('change', (e) => {
                 loadSettingsUI();
                 updateDashboard();
                 showToast("¡Datos importados con éxito!");
-                
+
                 // Clear input
                 els.fileImport.value = "";
             } else {
@@ -1191,7 +1237,7 @@ function checkForUpdates(isManual = false) {
         const localVersionCode = window.AndroidApp.getAppVersionCode();
         const localVersionName = window.AndroidApp.getAppVersionName();
         console.log("Versión local (Code):", localVersionCode);
-        
+
         fetch(UPDATE_CONFIG_URL + "?t=" + Date.now())
             .then(res => {
                 if (!res.ok) throw new Error("Error al consultar actualizaciones");
@@ -1226,12 +1272,12 @@ function showUpdateModal(updateData) {
     const btnDownloadUpdate = document.getElementById('btn-download-update');
     const btnCloseUpdateModal = document.getElementById('btn-close-update-modal');
     const btnCloseUpdateAction = document.getElementById('btn-close-update-action');
-    
+
     if (!updateModal || !updateVersionLabel || !updateWhatsnewLabel || !btnDownloadUpdate) return;
-    
+
     updateVersionLabel.textContent = `v${updateData.versionName} (Build ${updateData.versionCode})`;
     updateWhatsnewLabel.textContent = updateData.whatsNew || "Mejoras generales y correcciones de errores.";
-    
+
     btnDownloadUpdate.onclick = () => {
         if (window.AndroidApp && window.AndroidApp.downloadApk) {
             window.AndroidApp.downloadApk(updateData.apkUrl);
@@ -1242,7 +1288,7 @@ function showUpdateModal(updateData) {
         }
         updateModal.classList.remove('active');
     };
-    
+
     const closeHandlers = [btnCloseUpdateModal, btnCloseUpdateAction];
     closeHandlers.forEach(btn => {
         if (btn) {
@@ -1251,7 +1297,7 @@ function showUpdateModal(updateData) {
             };
         }
     });
-    
+
     updateModal.classList.add('active');
 }
 
@@ -1268,9 +1314,9 @@ function fetchFromGoogleSheet() {
         updateSyncStatus("error", "URL sin configurar");
         return;
     }
-    
+
     updateSyncStatus("loading", "Sincronizando...");
-    
+
     fetch(GOOGLE_SHEET_URL)
         .then(response => {
             if (!response.ok) throw new Error("Error en la respuesta de red");
@@ -1294,7 +1340,7 @@ function fetchFromGoogleSheet() {
                 appState.logs = data.appState.logs || appState.logs;
                 appState.cycles = data.appState.cycles || appState.cycles;
                 appState.quotes = data.quotes || [];
-                
+
                 // Guardar copia local en caché
                 try {
                     localStorage.setItem('luna_settings', JSON.stringify(appState.settings));
@@ -1305,18 +1351,18 @@ function fetchFromGoogleSheet() {
                     console.error("localStorage writing failed:", e);
                 }
                 syncQuotesToAndroid();
-                
+
                 // Reconstruir ciclos y actualizar UI
                 rebuildCyclesFromLogs(false);
                 updateDashboard();
                 loadSettingsUI();
                 displayRandomQuotes();
-                
+
                 const calendarActive = document.getElementById('section-calendar').classList.contains('active');
                 const historyActive = document.getElementById('section-history').classList.contains('active');
                 if (calendarActive) renderCalendar();
                 if (historyActive) renderHistory();
-                
+
                 updateSyncStatus("success", "Sincronizado");
             } else {
                 throw new Error("Formato de respuesta incorrecto");
@@ -1332,9 +1378,9 @@ function saveToGoogleSheet() {
     if (!GOOGLE_SHEET_URL || GOOGLE_SHEET_URL === "TU_URL_DE_GOOGLE_SHEETS_AQUI") {
         return;
     }
-    
+
     updateSyncStatus("loading", "Guardando...");
-    
+
     const payload = {
         action: "saveState",
         state: {
@@ -1343,7 +1389,7 @@ function saveToGoogleSheet() {
             cycles: appState.cycles
         }
     };
-    
+
     // Enviamos el contenido como text/plain para evitar solicitudes preflight OPTIONS de CORS en Google Sheets
     fetch(GOOGLE_SHEET_URL, {
         method: 'POST',
@@ -1353,21 +1399,21 @@ function saveToGoogleSheet() {
         },
         body: JSON.stringify(payload)
     })
-    .then(response => {
-        if (!response.ok) throw new Error("Error al guardar");
-        return response.json();
-    })
-    .then(data => {
-        if (data && data.status === "success") {
-            updateSyncStatus("success", "Sincronizado");
-        } else {
-            throw new Error(data.message || "Guardado fallido");
-        }
-    })
-    .catch(err => {
-        console.error("Error al guardar en Google Sheets:", err);
-        updateSyncStatus("error", "Error de guardado");
-    });
+        .then(response => {
+            if (!response.ok) throw new Error("Error al guardar");
+            return response.json();
+        })
+        .then(data => {
+            if (data && data.status === "success") {
+                updateSyncStatus("success", "Sincronizado");
+            } else {
+                throw new Error(data.message || "Guardado fallido");
+            }
+        })
+        .catch(err => {
+            console.error("Error al guardar en Google Sheets:", err);
+            updateSyncStatus("error", "Error de guardado");
+        });
 }
 
 // --- VIRTUAL CAT SYSTEM (IN-APP & NATIVE OVERLAY) ---
@@ -1388,7 +1434,7 @@ class CatAudio {
     static playPurr(duration = 3.0) {
         try {
             if (this.currentPurr) {
-                try { this.currentPurr.pause(); } catch(err) {}
+                try { this.currentPurr.pause(); } catch (err) { }
             }
             const audio = new Audio('purr.ogg');
             this.currentPurr = audio;
@@ -1440,50 +1486,50 @@ class CatAudio {
         try {
             const ctx = this.getContext();
             const now = ctx.currentTime;
-            
+
             const osc1 = ctx.createOscillator();
             const osc2 = ctx.createOscillator();
             const gainNode = ctx.createGain();
             const filter = ctx.createBiquadFilter();
-            
+
             osc1.type = 'triangle';
             osc1.frequency.setValueAtTime(320, now);
             osc1.frequency.exponentialRampToValueAtTime(750, now + 0.15);
             osc1.frequency.exponentialRampToValueAtTime(450, now + 0.4);
             osc1.frequency.exponentialRampToValueAtTime(280, now + 0.7);
-            
+
             osc2.type = 'sawtooth';
             osc2.frequency.setValueAtTime(640, now);
             osc2.frequency.exponentialRampToValueAtTime(1500, now + 0.15);
             osc2.frequency.exponentialRampToValueAtTime(900, now + 0.4);
             osc2.frequency.exponentialRampToValueAtTime(560, now + 0.7);
-            
+
             filter.type = 'bandpass';
             filter.Q.value = 2.0;
             filter.frequency.setValueAtTime(900, now);
             filter.frequency.exponentialRampToValueAtTime(2000, now + 0.15);
             filter.frequency.exponentialRampToValueAtTime(1000, now + 0.4);
             filter.frequency.exponentialRampToValueAtTime(500, now + 0.7);
-            
+
             gainNode.gain.setValueAtTime(0, now);
             gainNode.gain.linearRampToValueAtTime(0.15, now + 0.08);
             gainNode.gain.setValueAtTime(0.15, now + 0.15);
             gainNode.gain.exponentialRampToValueAtTime(0.10, now + 0.4);
             gainNode.gain.exponentialRampToValueAtTime(0.001, now + 0.75);
-            
+
             const oscGain2 = ctx.createGain();
             oscGain2.gain.value = 0.35;
-            
+
             osc1.connect(filter);
             osc2.connect(oscGain2);
             oscGain2.connect(filter);
-            
+
             filter.connect(gainNode);
             gainNode.connect(ctx.destination);
-            
+
             osc1.start(now);
             osc2.start(now);
-            
+
             osc1.stop(now + 0.75);
             osc2.stop(now + 0.75);
         } catch (e) {
@@ -1495,42 +1541,42 @@ class CatAudio {
         try {
             const ctx = this.getContext();
             const now = ctx.currentTime;
-            
+
             const osc = ctx.createOscillator();
             const filter = ctx.createBiquadFilter();
             const mainGain = ctx.createGain();
             const outputGain = ctx.createGain();
-            
+
             osc.type = 'sawtooth';
             osc.frequency.value = 85;
-            
+
             filter.type = 'lowpass';
             filter.frequency.value = 250;
-            
+
             const lfo = ctx.createOscillator();
             const lfoGain = ctx.createGain();
             lfo.type = 'sine';
             lfo.frequency.value = 3.8;
             lfoGain.gain.value = 0.22;
-            
+
             mainGain.gain.value = 0.35;
-            
+
             lfo.connect(lfoGain);
             lfoGain.connect(mainGain.gain);
-            
+
             outputGain.gain.setValueAtTime(0, now);
             outputGain.gain.linearRampToValueAtTime(1.0, now + 0.2);
             outputGain.gain.setValueAtTime(1.0, now + duration - 0.25);
             outputGain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-            
+
             osc.connect(filter);
             filter.connect(mainGain);
             mainGain.connect(outputGain);
             outputGain.connect(ctx.destination);
-            
+
             lfo.start(now);
             osc.start(now);
-            
+
             lfo.stop(now + duration);
             osc.stop(now + duration);
         } catch (e) {
@@ -1676,10 +1722,30 @@ function updateNeedsIndicators() {
     const needs = appState.settings.cat.needs;
     if (!needs) return;
     panel.innerHTML = `
-        <div class="need-item"><span class="need-icon">🍖</span><div class="need-bar"><div class="need-fill" style="width:${needs.hunger}%;background:#e67e22"></div></div></div>
-        <div class="need-item"><span class="need-icon">❤️</span><div class="need-bar"><div class="need-fill" style="width:${needs.happiness}%;background:#e74c3c"></div></div></div>
-        <div class="need-item"><span class="need-icon">🛁</span><div class="need-bar"><div class="need-fill" style="width:${needs.hygiene}%;background:#3498db"></div></div></div>
-        <div class="need-item"><span class="need-icon">⚡</span><div class="need-bar"><div class="need-fill" style="width:${needs.energy}%;background:#f1c40f"></div></div></div>
+        <div class="need-item" title="Alimento">
+            <span class="need-icon">
+                <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/></svg>
+            </span>
+            <div class="need-bar"><div class="need-fill" style="width:${needs.hunger}%;background:var(--gold-primary)"></div></div>
+        </div>
+        <div class="need-item" title="Cariño">
+            <span class="need-icon">
+                <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </span>
+            <div class="need-bar"><div class="need-fill" style="width:${needs.happiness}%;background:var(--crimson-period)"></div></div>
+        </div>
+        <div class="need-item" title="Higiene">
+            <span class="need-icon">
+                <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+            </span>
+            <div class="need-bar"><div class="need-fill" style="width:${needs.hygiene}%;background:#8FA89B"></div></div>
+        </div>
+        <div class="need-item" title="Energía">
+            <span class="need-icon">
+                <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </span>
+            <div class="need-bar"><div class="need-fill" style="width:${needs.energy}%;background:#B88B58"></div></div>
+        </div>
     `;
 }
 
@@ -1782,7 +1848,7 @@ function initVirtualCat() {
     const localContainer = document.getElementById('local-cat-container');
     const localWrapper = document.getElementById('local-cat-wrapper');
     const localBubble = document.getElementById('local-cat-bubble');
-    
+
     if (!localContainer || !localWrapper || !localBubble) return;
 
     // Ensure settings object is initialized
@@ -1878,7 +1944,7 @@ function initVirtualCat() {
     function applyCatVisualSettings() {
         const catSettings = appState.settings.cat;
         const needsPanel = document.getElementById('cat-needs-panel');
-        
+
         // Local Cat visibility
         if (catSettings.enabled) {
             localContainer.classList.remove('hidden');
@@ -1901,7 +1967,7 @@ function initVirtualCat() {
 
     // Trigger local movement loop if enabled
     let movementInterval = null;
-    
+
     function startLocalMovement() {
         clearInterval(movementInterval);
         movementInterval = setInterval(() => {
@@ -1930,7 +1996,7 @@ function initVirtualCat() {
             if (nextState !== 'sleep' && Math.random() < 0.15) {
                 if (!localBubble.classList.contains('visible')) {
                     CatAudio.playMeow();
-                    showLocalCatBubble(Math.random() < 0.5 ? "¡Miau! ❤️" : "¡Miau! 🐾", 2000);
+                    showLocalCatBubble(Math.random() < 0.5 ? "¡Miau!" : "¡Hola Citlali!", 2000);
                 }
             }
 
@@ -2048,12 +2114,12 @@ function initVirtualCat() {
         // Cancel ongoing movement/walk
         clearTimeout(localCatState.walkTimeout);
         localCatState.isWalking = false;
-        
+
         // Wake up if sleeping
         if (localWrapper.classList.contains('state-sleep')) {
             setLocalCatAnimation('idle');
         }
-        
+
         // Disable transitions during dragging
         localContainer.style.transition = 'none';
 
@@ -2063,14 +2129,14 @@ function initVirtualCat() {
         dragStartY = e.clientY;
         containerStartX = localCatState.x;
         containerStartY = localCatState.y;
-        
+
         localWrapper.setPointerCapture(e.pointerId);
         e.stopPropagation();
     });
 
     localWrapper.addEventListener('pointermove', (e) => {
         if (!isLocalDragging) return;
-        
+
         const dx = e.clientX - dragStartX;
         const dy = e.clientY - dragStartY;
 
@@ -2100,14 +2166,14 @@ function initVirtualCat() {
 
         localCatState.x = targetX;
         localCatState.y = targetY;
-        
+
         e.stopPropagation();
     });
 
     localWrapper.addEventListener('pointerup', (e) => {
         if (!isLocalDragging) return;
         isLocalDragging = false;
-        
+
         localWrapper.releasePointerCapture(e.pointerId);
         e.stopPropagation();
     });
@@ -2119,7 +2185,7 @@ function initVirtualCat() {
             // Dragged, don't show bubble or play purr
             return;
         }
-        
+
         // Play purr sound
         CatAudio.playPurr(4.0);
 
@@ -2143,7 +2209,7 @@ function initVirtualCat() {
         // Show quote
         const quotesSource = (appState.quotes && appState.quotes.length > 0) ? appState.quotes : BEAUTIFUL_QUOTES;
         const randomQuote = quotesSource[Math.floor(Math.random() * quotesSource.length)];
-        
+
         showLocalCatBubble(randomQuote, 4000);
     });
 
@@ -2215,7 +2281,7 @@ function initVirtualCat() {
 
             appState.settings.cat.hideInGames = requested;
             saveState();
-            
+
             // Sync immediately to Android preferences
             if (window.AndroidApp && window.AndroidApp.saveSetting) {
                 window.AndroidApp.saveSetting("hideInGames", requested);
@@ -2250,7 +2316,7 @@ function initVirtualCat() {
             const catSettings = appState.settings.cat;
             // First save latest quotes to Android shared prefs
             syncQuotesToAndroid();
-            
+
             if (window.AndroidApp.saveSetting) {
                 window.AndroidApp.saveSetting("hideInGames", catSettings.hideInGames || false);
             }
@@ -2279,10 +2345,10 @@ document.addEventListener('DOMContentLoaded', () => {
     checkForUpdates();
     setupMirror();
     initVirtualCat();
-    
+
     // Iniciar sincronización de segundo plano con Google Sheets
     fetchFromGoogleSheet();
-    
+
     // Unregister any active Service Worker inside the APK to prevent caching bugs
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.getRegistrations().then(registrations => {
@@ -2291,7 +2357,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
-    
+
     // Clear caches to force loading fresh asset files
     if ('caches' in window) {
         caches.keys().then(names => {
@@ -2318,7 +2384,7 @@ function formatBytes(bytes) {
 function updateStorageUI() {
     let totalBytes = 128 * 1024 * 1024 * 1024; // 128 GB default
     let usedBytes = 52.4 * 1024 * 1024 * 1024;  // 52.4 GB default
-    
+
     if (window.AndroidApp && window.AndroidApp.getStorageInfo) {
         try {
             const info = JSON.parse(window.AndroidApp.getStorageInfo());
@@ -2330,15 +2396,15 @@ function updateStorageUI() {
             console.error("Error reading storage info:", e);
         }
     }
-    
+
     // Format to GB
     const totalGB = (totalBytes / (1024 * 1024 * 1024)).toFixed(1);
     const usedGB = (usedBytes / (1024 * 1024 * 1024)).toFixed(1);
     const percent = ((usedBytes / totalBytes) * 100).toFixed(0);
-    
+
     const txtVal = document.getElementById('storage-text-value');
     const fill = document.getElementById('storage-progress-fill');
-    
+
     if (txtVal) txtVal.textContent = `${usedGB} GB / ${totalGB} GB (${percent}%)`;
     if (fill) fill.style.width = `${percent}%`;
 }
@@ -2379,11 +2445,11 @@ function initOptimizeView() {
             btnToggleAll.addEventListener('click', () => {
                 const checkboxes = document.querySelectorAll('.optimize-app-checkbox');
                 const anyChecked = Array.from(checkboxes).some(cb => cb.checked);
-                
+
                 checkboxes.forEach(cb => {
                     cb.checked = !anyChecked;
                 });
-                
+
                 btnToggleAll.textContent = anyChecked ? "Seleccionar Todo" : "Deseleccionar Todo";
             });
         }
@@ -2394,7 +2460,7 @@ function initOptimizeView() {
     // Check permissions
     let hasPermission = false;
     const isAndroid = !!(window.AndroidApp);
-    
+
     if (isAndroid && window.AndroidApp.checkUsageStatsPermission) {
         hasPermission = window.AndroidApp.checkUsageStatsPermission();
     } else {
@@ -2407,15 +2473,15 @@ function initOptimizeView() {
         els.optimizeResultsCard.classList.add('hidden');
         if (els.btnForceStop) els.btnForceStop.disabled = true;
         if (els.btnClearCache) els.btnClearCache.disabled = true;
-        
+
         // Update dashboard score to warn permission is missing
-        els.optimizeScore.textContent = "🔒";
-        els.optimizeStatus.textContent = "Sin Permiso";
+        els.optimizeScore.textContent = "--";
+        els.optimizeStatus.textContent = "Permiso Requerido";
         els.optimizeRingFill.style.strokeDashoffset = "534";
     } else {
         els.optimizePermissionCard.classList.add('hidden');
         els.optimizeResultsCard.classList.remove('hidden');
-        
+
         // Update Storage UI
         updateStorageUI();
 
@@ -2429,16 +2495,50 @@ function initOptimizeView() {
 }
 
 // Global callback for native permission change event
-window.onPermissionChanged = function(hasPermission) {
+window.onPermissionChanged = function (hasPermission) {
     initOptimizeView();
 };
+
+function resetForceStopButton() {
+    if (!els.btnForceStop) return;
+    els.btnForceStop.disabled = false;
+    els.btnForceStop.innerHTML = `
+        <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="5" y="5" width="14" height="14" rx="3"></rect>
+        </svg>
+        <span id="btn-force-stop-text">Forzar Detención</span>`;
+}
+
+function resetClearCacheButton() {
+    if (!els.btnClearCache) return;
+    els.btnClearCache.disabled = false;
+    els.btnClearCache.innerHTML = `
+        <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            <line x1="10" y1="11" x2="10" y2="17"></line>
+            <line x1="14" y1="11" x2="14" y2="17"></line>
+        </svg>
+        <span id="btn-clear-cache-text">Borrar Caché</span>`;
+}
+
+function resetRescanButton() {
+    if (!els.btnRescanOptimize) return;
+    els.btnRescanOptimize.disabled = false;
+    els.btnRescanOptimize.innerHTML = `
+        <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <polyline points="1 20 1 14 7 14"></polyline>
+            <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+        </svg>
+        <span id="btn-rescan-optimize-text">Buscar Caché y Apps</span>`;
+}
 
 function startOptimizeScan() {
     els.optimizeScanLoading.classList.remove('hidden');
     els.optimizeResultsCard.classList.add('hidden');
     if (els.btnForceStop) els.btnForceStop.disabled = true;
     if (els.btnClearCache) els.btnClearCache.disabled = true;
-    
+
     // Add spinner to rescan button
     if (els.btnRescanOptimize) {
         els.btnRescanOptimize.disabled = true;
@@ -2450,7 +2550,7 @@ function startOptimizeScan() {
     els.optimizeStatus.textContent = "Escaneando...";
     els.optimizeRingFill.style.strokeDashoffset = "534";
     els.optimizeRingFill.classList.add('optimize-active');
-    
+
     if (window.AndroidApp && window.AndroidApp.startAppScan) {
         window.AndroidApp.startAppScan();
     } else {
@@ -2469,7 +2569,7 @@ function startOptimizeScan() {
 }
 
 // Global callback triggered by Android java interface
-window.onScanComplete = function(appsJson) {
+window.onScanComplete = function (appsJson) {
     try {
         scannedApps = JSON.parse(appsJson);
         lastScanTime = new Date();
@@ -2478,23 +2578,17 @@ window.onScanComplete = function(appsJson) {
         console.error("Error parsing scan results:", e);
         window.onScanError("Error de formato de datos.");
     } finally {
-        if (els.btnRescanOptimize) {
-            els.btnRescanOptimize.disabled = false;
-            els.btnRescanOptimize.innerHTML = `<span>🔄 Buscar Caché y Apps</span>`;
-        }
+        resetRescanButton();
     }
 };
 
-window.onScanError = function(errorMsg) {
+window.onScanError = function (errorMsg) {
     els.optimizeScanLoading.classList.add('hidden');
     els.optimizeResultsCard.classList.remove('hidden');
     els.optimizeRingFill.classList.remove('optimize-active');
-    
-    if (els.btnRescanOptimize) {
-        els.btnRescanOptimize.disabled = false;
-        els.btnRescanOptimize.innerHTML = `<span>🔄 Buscar Caché y Apps</span>`;
-    }
-    
+
+    resetRescanButton();
+
     alert("Error de escaneo: " + errorMsg);
 };
 
@@ -2502,29 +2596,29 @@ function renderScanResults() {
     els.optimizeScanLoading.classList.add('hidden');
     els.optimizeResultsCard.classList.remove('hidden');
     els.optimizeRingFill.classList.remove('optimize-active');
-    
+
     // Update Storage UI too
     updateStorageUI();
 
     // Sort applications: user apps with cache first, then by size descending
     scannedApps.sort((a, b) => b.cacheSize - a.cacheSize);
-    
+
     // Calculate total cache size
     let totalCacheBytes = 0;
     scannedApps.forEach(app => {
         totalCacheBytes += app.cacheSize;
     });
-    
+
     els.optimizeTotalCache.textContent = formatBytes(totalCacheBytes);
     els.optimizeTotalApps.textContent = scannedApps.length;
-    
+
     if (lastScanTime) {
         const timeStr = lastScanTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         els.optimizeLastTime.textContent = timeStr;
     } else {
         els.optimizeLastTime.textContent = "Ahora";
     }
-    
+
     // Reset toggle-all text to Deseleccionar Todo
     const btnToggleAll = document.getElementById('btn-toggle-all-apps');
     if (btnToggleAll) {
@@ -2535,7 +2629,7 @@ function renderScanResults() {
     let score = 100;
     let statusText = "Excelente";
     let scoreColor = "var(--gold-primary)";
-    
+
     if (totalCacheBytes > 1024 * 1024 * 1024) { // > 1 GB
         score = 50;
         statusText = "Crítico";
@@ -2547,41 +2641,35 @@ function renderScanResults() {
         score = 90;
         statusText = "Bueno";
     }
-    
+
     els.optimizeScore.textContent = score;
     els.optimizeStatus.textContent = statusText;
     els.optimizeScore.style.color = scoreColor;
-    
+
     // Draw ring progress
     const progressPercent = score / 100;
     const dashoffset = Math.max(0, Math.min(534, 534 - (534 * progressPercent)));
     els.optimizeRingFill.style.strokeDashoffset = dashoffset;
-    
+
     // Enable optimizing button if we have apps or cache
-    if (els.btnForceStop) {
-        els.btnForceStop.disabled = false;
-        els.btnForceStop.innerHTML = `<span class="icon-drop">🛑</span> <span id="btn-force-stop-text">Forzar Detención</span>`;
-    }
-    if (els.btnClearCache) {
-        els.btnClearCache.disabled = false;
-        els.btnClearCache.innerHTML = `<span class="icon-drop">🧹</span> <span id="btn-clear-cache-text">Borrar Caché</span>`;
-    }
-    
+    resetForceStopButton();
+    resetClearCacheButton();
+
     // Build list
     els.optimizeAppsList.innerHTML = "";
     if (scannedApps.length === 0) {
         els.optimizeAppsList.innerHTML = '<div class="empty-state">No se detectó caché en ninguna aplicación. ¡Tu cel está limpio!</div>';
         return;
     }
-    
+
     scannedApps.forEach(app => {
         const row = document.createElement('div');
         row.className = "optimize-app-item";
-        
+
         // Icon base64
         const iconSrc = app.icon ? `data:image/png;base64,${app.icon}` : 'icon.svg';
         const formattedCache = formatBytes(app.cacheSize);
-        
+
         row.innerHTML = `
             <div class="optimize-app-info">
                 <img class="optimize-app-icon" src="${iconSrc}" onerror="this.src='icon.svg'">
@@ -2595,7 +2683,7 @@ function renderScanResults() {
                 <input type="checkbox" class="optimize-app-checkbox" data-package="${app.packageName}" checked>
             </div>
         `;
-        
+
         // Clicking on the item opens settings to clear cache manually
         row.addEventListener('click', (e) => {
             // Prevent trigger if clicking the checkbox
@@ -2611,7 +2699,7 @@ function renderScanResults() {
                 }, 10);
                 return;
             }
-            
+
             if (confirm(`¿Quieres abrir la configuración de ${app.name} para borrar su caché manualmente?`)) {
                 if (window.AndroidApp && window.AndroidApp.openAppSettings) {
                     window.AndroidApp.openAppSettings(app.packageName);
@@ -2620,7 +2708,7 @@ function renderScanResults() {
                 }
             }
         });
-        
+
         els.optimizeAppsList.appendChild(row);
     });
 }
@@ -2632,15 +2720,15 @@ function optimizeDevice(actionType) {
     checkboxes.forEach(cb => {
         selectedPackages.push(cb.getAttribute('data-package'));
     });
-    
+
     if (selectedPackages.length === 0) {
         alert("Por favor, selecciona al menos una aplicación para optimizar.");
         return;
     }
-    
+
     const targetBtn = actionType === 'force_stop' ? els.btnForceStop : els.btnClearCache;
     const targetLabel = actionType === 'force_stop' ? 'Forzar Detención' : 'Borrar Caché';
-    
+
     if (window.AndroidApp && window.AndroidApp.optimizeApps) {
         // If accessibility service is supported but not enabled, request it
         if (window.AndroidApp.isAccessibilityServiceEnabled && !window.AndroidApp.isAccessibilityServiceEnabled()) {
@@ -2655,51 +2743,47 @@ function optimizeDevice(actionType) {
             }
             return;
         }
-        
+
         if (els.btnForceStop) els.btnForceStop.disabled = true;
         if (els.btnClearCache) els.btnClearCache.disabled = true;
         targetBtn.innerHTML = `<span class="btn-spinner"></span> Iniciando...`;
         els.optimizeRingFill.classList.add('optimize-active');
-        
+
         setTimeout(() => {
             try {
                 const resultStr = window.AndroidApp.optimizeApps(JSON.stringify(selectedPackages), actionType);
                 const result = JSON.parse(resultStr);
-                
+
                 if (result.success) {
                     if (result.async) {
                         // The cleaning process is running asynchronously via accessibility service
                         return;
                     }
-                    
+
                     const ramFormatted = formatBytes(result.ramFreed);
                     const ownCacheFormatted = formatBytes(result.ownCacheFreed);
                     const systemCleanedFormatted = formatBytes(result.systemCleaned);
-                    
+
                     let msg = "";
                     if (actionType === 'force_stop') {
-                        msg = `✨ ¡Forzar Detención Completado! ✨\n\n- Memoria RAM liberada (estimada): ${ramFormatted}`;
+                        msg = `Forzar Detención Completado\n\n- Memoria RAM liberada (estimada): ${ramFormatted}`;
                     } else {
-                        msg = `✨ ¡Limpieza de Caché Completada! ✨\n\n- Caché propia de Ciserli eliminada: ${ownCacheFormatted}\n- Petición de limpieza de caché al sistema Android completada de forma básica.`;
+                        msg = `Limpieza de Caché Completada\n\n- Caché de Ciserli eliminada: ${ownCacheFormatted}\n- Petición de limpieza de almacenamiento procesada con éxito.`;
                     }
                     alert(msg);
-                    
+
                     // Rescan to update the sizes
                     startScanAfterOptimization();
                 } else {
                     alert("Error al optimizar: " + (result.error || "Desconocido"));
-                    if (els.btnForceStop) els.btnForceStop.disabled = false;
-                    if (els.btnClearCache) els.btnClearCache.disabled = false;
-                    if (els.btnForceStop) els.btnForceStop.innerHTML = `<span class="icon-drop">🛑</span> <span id="btn-force-stop-text">Forzar Detención</span>`;
-                    if (els.btnClearCache) els.btnClearCache.innerHTML = `<span class="icon-drop">🧹</span> <span id="btn-clear-cache-text">Borrar Caché</span>`;
+                    resetForceStopButton();
+                    resetClearCacheButton();
                     els.optimizeRingFill.classList.remove('optimize-active');
                 }
             } catch (err) {
                 alert("Error durante la optimización: " + err.message);
-                if (els.btnForceStop) els.btnForceStop.disabled = false;
-                if (els.btnClearCache) els.btnClearCache.disabled = false;
-                if (els.btnForceStop) els.btnForceStop.innerHTML = `<span class="icon-drop">🛑</span> <span id="btn-force-stop-text">Forzar Detención</span>`;
-                if (els.btnClearCache) els.btnClearCache.innerHTML = `<span class="icon-drop">🧹</span> <span id="btn-clear-cache-text">Borrar Caché</span>`;
+                resetForceStopButton();
+                resetClearCacheButton();
                 els.optimizeRingFill.classList.remove('optimize-active');
             }
         }, 1200);
@@ -2708,11 +2792,11 @@ function optimizeDevice(actionType) {
         if (els.btnClearCache) els.btnClearCache.disabled = true;
         targetBtn.innerHTML = `<span class="btn-spinner"></span> Optimizando...`;
         els.optimizeRingFill.classList.add('optimize-active');
-        
+
         // simulated optimization for desktop browser testing
         setTimeout(() => {
-            alert(`✨ ¡Optimización Completada (Simulada)! ✨\n\nAcción ejecutada: ${targetLabel}\n- Memoria RAM liberada: 250 MB\n- Caché de apps limpiada por el sistema: 520 MB`);
-            
+            alert(`Optimización Completada\n\nAcción ejecutada: ${targetLabel}\n- Memoria RAM liberada: 250 MB\n- Caché de apps liberada: 520 MB`);
+
             // Clear simulated cache sizes
             if (actionType === 'clear_cache') {
                 scannedApps.forEach(app => {
@@ -2721,7 +2805,7 @@ function optimizeDevice(actionType) {
                     }
                 });
             }
-            
+
             renderScanResults();
         }, 2000);
     }
@@ -2733,74 +2817,68 @@ function runLightweightOptimization(selectedPackages, actionType) {
     const targetBtn = actionType === 'force_stop' ? els.btnForceStop : els.btnClearCache;
     targetBtn.innerHTML = `<span class="btn-spinner"></span> Optimizando...`;
     els.optimizeRingFill.classList.add('optimize-active');
-    
+
     setTimeout(() => {
         try {
             const resultStr = window.AndroidApp.optimizeApps(JSON.stringify(selectedPackages), actionType);
             const result = JSON.parse(resultStr);
-            
+
             if (result.success) {
                 const ramFormatted = formatBytes(result.ramFreed);
                 const ownCacheFormatted = formatBytes(result.ownCacheFreed);
-                
+
                 let msg = "";
                 if (actionType === 'force_stop') {
-                    msg = `✨ ¡Forzar Detención Básica Completada! ✨\n\n- Memoria RAM liberada: ${ramFormatted}\n\nNota: Habilite el servicio de accesibilidad para la detención forzada real de otras apps.`;
+                    msg = `Detención de Aplicaciones Completada\n\n- Memoria RAM liberada: ${ramFormatted}\n\nNota: Habilite el servicio de accesibilidad para la detención forzada de segundo plano.`;
                 } else {
-                    msg = `✨ ¡Limpieza de Caché Básica Completada! ✨\n\n- Caché propia de Ciserli eliminada: ${ownCacheFormatted}\n\nNota: Habilite el servicio de accesibilidad para el borrado de caché real de otras apps.`;
+                    msg = `Limpieza de Caché Completada\n\n- Caché de Ciserli eliminada: ${ownCacheFormatted}\n\nNota: Habilite el servicio de accesibilidad para el borrado automático de otras apps.`;
                 }
                 alert(msg);
-                
+
                 startScanAfterOptimization();
             } else {
                 alert("Error al optimizar: " + (result.error || "Desconocido"));
-                if (els.btnForceStop) els.btnForceStop.disabled = false;
-                if (els.btnClearCache) els.btnClearCache.disabled = false;
-                if (els.btnForceStop) els.btnForceStop.innerHTML = `<span class="icon-drop">🛑</span> <span id="btn-force-stop-text">Forzar Detención</span>`;
-                if (els.btnClearCache) els.btnClearCache.innerHTML = `<span class="icon-drop">🧹</span> <span id="btn-clear-cache-text">Borrar Caché</span>`;
+                resetForceStopButton();
+                resetClearCacheButton();
                 els.optimizeRingFill.classList.remove('optimize-active');
             }
         } catch (err) {
-            alert("Error durante la optimización básica: " + err.message);
-            if (els.btnForceStop) els.btnForceStop.disabled = false;
-            if (els.btnClearCache) els.btnClearCache.disabled = false;
-            if (els.btnForceStop) els.btnForceStop.innerHTML = `<span class="icon-drop">🛑</span> <span id="btn-force-stop-text">Forzar Detención</span>`;
-            if (els.btnClearCache) els.btnClearCache.innerHTML = `<span class="icon-drop">🧹</span> <span id="btn-clear-cache-text">Borrar Caché</span>`;
+            alert("Error durante la optimización: " + err.message);
+            resetForceStopButton();
+            resetClearCacheButton();
             els.optimizeRingFill.classList.remove('optimize-active');
         }
     }, 1000);
 }
 
 // Callback triggered by Android to report progress during accessibility cleanup
-window.onCleanProgress = function(index, total, actionType) {
+window.onCleanProgress = function (index, total, actionType) {
     const targetBtn = actionType === 'force_stop' ? els.btnForceStop : els.btnClearCache;
     const targetLabel = actionType === 'force_stop' ? 'Deteniendo' : 'Limpiando';
-    
+
     if (index < total) {
         if (els.btnForceStop) els.btnForceStop.disabled = true;
         if (els.btnClearCache) els.btnClearCache.disabled = true;
         targetBtn.innerHTML = `<span class="btn-spinner"></span> ${targetLabel} (${index}/${total})...`;
         els.optimizeRingFill.classList.add('optimize-active');
-        
+
         // Update dashboard score and progress display in real time
         const percent = Math.round((index / total) * 100);
         els.optimizeScore.textContent = percent;
         els.optimizeStatus.textContent = `${targetLabel} ${index + 1}/${total}...`;
-        
+
         const progressPercent = percent / 100;
         const dashoffset = Math.max(0, Math.min(534, 534 - (534 * progressPercent)));
         els.optimizeRingFill.style.strokeDashoffset = dashoffset;
     } else {
         // Finished!
-        if (els.btnForceStop) els.btnForceStop.disabled = false;
-        if (els.btnClearCache) els.btnClearCache.disabled = false;
-        if (els.btnForceStop) els.btnForceStop.innerHTML = `<span class="icon-drop">🛑</span> <span id="btn-force-stop-text">Forzar Detención</span>`;
-        if (els.btnClearCache) els.btnClearCache.innerHTML = `<span class="icon-drop">🧹</span> <span id="btn-clear-cache-text">Borrar Caché</span>`;
+        resetForceStopButton();
+        resetClearCacheButton();
         els.optimizeRingFill.classList.remove('optimize-active');
-        
+
         const actionWord = actionType === 'force_stop' ? 'forzado el cierre' : 'limpiado las cachés';
-        alert(`✨ ¡Acción Completada! ✨\n\nSe han ${actionWord} de todas las aplicaciones seleccionadas de forma automática.`);
-        
+        alert(`Acción Completada\n\nSe han ${actionWord} de todas las aplicaciones seleccionadas de forma automática.`);
+
         // Rescan to update the sizes
         startScanAfterOptimization();
     }

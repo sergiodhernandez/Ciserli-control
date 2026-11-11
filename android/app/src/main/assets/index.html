@@ -1,135 +1,255 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <script>
-        window.onerror = function(message, source, lineno, colno, error) {
+        window.onerror = function (message, source, lineno, colno, error) {
             alert("JS Error: " + message + "\nSource: " + source + "\nLine: " + lineno + "\nCol: " + colno);
             return false;
         };
     </script>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <meta name="theme-color" content="#0a0a0c">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#FDFBF9">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title>Ciserli</title>
-    
+
     <!-- PWA Manifest -->
     <link rel="manifest" href="manifest.json">
-    
-    <!-- Google Fonts -->
+
+    <!-- Google Fonts: Editorial Serif (Cormorant Garamond) + Modern Geometric Sans (Plus Jakarta Sans) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
     <!-- Stylesheet -->
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
     <!-- SPLASH SCREEN -->
     <div id="splash-screen" class="splash-screen">
+        <div class="splash-ambient-orb orb-1"></div>
+        <div class="splash-ambient-orb orb-2"></div>
         <div class="splash-content">
-            <svg class="splash-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="gold-grad-splash" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#FFE082" />
-                        <stop offset="50%" stop-color="#FFB300" />
-                        <stop offset="100%" stop-color="#8D6E63" />
-                    </linearGradient>
-                </defs>
-                <path d="M12 3c.132 0 .263 0 .393.007a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 3z" fill="url(#gold-grad-splash)"/>
-                <path d="M12 1a11 11 0 1 0 11 11 11.013 11.013 0 0 0-3.475-7.986 8.5 8.5 0 0 1-9.52 14.975A9.5 9.5 0 0 1 12 3c.097 0 .193.003.29.008A11.025 11.025 0 0 0 12 1z" fill="url(#gold-grad-splash)" opacity="0.3"/>
-            </svg>
+            <div class="splash-emblem">
+                <svg class="splash-orbit" viewBox="0 0 120 120" fill="none">
+                    <circle cx="60" cy="60" r="54" stroke="url(#gold-grad-splash)" stroke-width="0.75"
+                        stroke-dasharray="4 6" opacity="0.5" />
+                    <circle cx="60" cy="6" r="2.5" fill="#B88B58" />
+                </svg>
+                <svg class="splash-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="gold-grad-splash" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#E5C396" />
+                            <stop offset="50%" stop-color="#B88B58" />
+                            <stop offset="100%" stop-color="#8A5F36" />
+                        </linearGradient>
+                    </defs>
+                    <path d="M12 3c.132 0 .263 0 .393.007a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 3z"
+                        fill="url(#gold-grad-splash)" />
+                    <path d="M18.5 5.5L19.2 7.3L21 8L19.2 8.7L18.5 10.5L17.8 8.7L16 8L17.8 7.3L18.5 5.5Z"
+                        fill="url(#gold-grad-splash)" opacity="0.85" />
+                </svg>
+            </div>
+            <span class="splash-eyebrow">WELLNESS &bull; INTIMATE CARE</span>
             <h1 class="splash-title">Ciserli</h1>
-            <div class="splash-dedication">Para el amor de mi vida: Citlali Guadalupe Castañeda Alcaraz</div>
+            <div class="splash-dedication">Para el amor de mi vida, Citlali Guadalupe Castañeda Alcaraz</div>
             <div class="splash-quote-container">
+                <svg class="quote-mark-svg" viewBox="0 0 24 24" fill="none">
+                    <path
+                        d="M10 11H6C5.44772 11 5 10.5523 5 10V7C5 6.44772 5.44772 6 6 6H9C9.55228 6 10 6.44772 10 7V11ZM10 11C10 14.5 8 16.5 5.5 17.5M19 11H15C14.4477 11 14 10.5523 14 10V7C14 6.44772 14.4477 6 15 6H18C18.5523 6 19 6.44772 19 7V11ZM19 11C19 14.5 17 16.5 14.5 17.5"
+                        stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                </svg>
                 <p id="splash-quote" class="splash-quote">Cargando tus citas bonitas...</p>
             </div>
-            <div class="splash-spinner"></div>
+            <div class="splash-loader-track">
+                <div class="splash-loader-bar"></div>
+            </div>
         </div>
     </div>
 
     <!-- App Container -->
     <div class="app-container">
+        <!-- Subtle Ambient Background Orbs -->
+        <div class="ambient-bg-glow glow-top"></div>
+        <div class="ambient-bg-glow glow-bottom"></div>
+
         <!-- Header -->
         <header class="app-header">
-            <div class="header-logo">
-                <svg class="gold-moon-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stop-color="#FFE082" />
-                            <stop offset="50%" stop-color="#FFB300" />
-                            <stop offset="100%" stop-color="#8D6E63" />
-                        </linearGradient>
-                    </defs>
-                    <path d="M12 3c.132 0 .263 0 .393.007a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 3z" fill="url(#gold-grad)"/>
-                    <path d="M12 1a11 11 0 1 0 11 11 11.013 11.013 0 0 0-3.475-7.986 8.5 8.5 0 0 1-9.52 14.975A9.5 9.5 0 0 1 12 3c.097 0 .193.003.29.008A11.025 11.025 0 0 0 12 1z" fill="url(#gold-grad)" opacity="0.3"/>
-                </svg>
-                <h1>Ciserli</h1>
+            <div class="header-inner">
+                <div class="header-brand">
+                    <div class="header-logo">
+                        <div class="logo-badge">
+                            <svg class="gold-moon-logo" viewBox="0 0 24 24" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#E5C396" />
+                                        <stop offset="50%" stop-color="#B88B58" />
+                                        <stop offset="100%" stop-color="#8A5F36" />
+                                    </linearGradient>
+                                </defs>
+                                <path d="M12 3c.132 0 .263 0 .393.007a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 12 3z"
+                                    fill="url(#gold-grad)" />
+                                <path d="M18.5 5.5L19.1 7L20.6 7.6L19.1 8.2L18.5 9.7L17.9 8.2L16.4 7.6L17.9 7L18.5 5.5Z"
+                                    fill="url(#gold-grad)" />
+                            </svg>
+                        </div>
+                        <div class="header-titles">
+                            <h1>Ciserli</h1>
+                            <span class="header-subtitle">Bienestar &amp; Ciclo</span>
+                        </div>
+                    </div>
+                </div>
+                <div id="sync-status" class="sync-status-badge">
+                    <span class="sync-dot"></span>
+                    <span id="sync-text">Local</span>
+                </div>
             </div>
-            <div class="header-subtitle">Control de Ciclo</div>
         </header>
 
         <!-- Main Content Area -->
         <main class="app-content">
-            
+
             <!-- SECTION 1: DASHBOARD -->
             <section id="section-dashboard" class="app-section active">
                 <div class="dashboard-card">
+                    <div class="ring-aura"></div>
                     <!-- Ring indicator -->
                     <div class="status-ring-container">
+                        <svg class="status-ring-decor" viewBox="0 0 220 220">
+                            <circle cx="110" cy="110" r="102" fill="none" stroke="currentColor" stroke-width="0.75"
+                                stroke-dasharray="3 6" opacity="0.25" />
+                        </svg>
                         <svg class="status-ring" viewBox="0 0 200 200">
+                            <defs>
+                                <linearGradient id="ring-gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#E5C396" />
+                                    <stop offset="50%" stop-color="#B88B58" />
+                                    <stop offset="100%" stop-color="#8A5F36" />
+                                </linearGradient>
+                                <linearGradient id="ring-period-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#F28498" />
+                                    <stop offset="100%" stop-color="#D94E67" />
+                                </linearGradient>
+                                <linearGradient id="ring-fertile-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#A88BEB" />
+                                    <stop offset="100%" stop-color="#7E63C4" />
+                                </linearGradient>
+                            </defs>
                             <circle class="ring-bg" cx="100" cy="100" r="85"></circle>
-                            <circle class="ring-fill" cx="100" cy="100" r="85" stroke-dasharray="534" stroke-dashoffset="534"></circle>
+                            <circle class="ring-fill" cx="100" cy="100" r="85" stroke-dasharray="534"
+                                stroke-dashoffset="534"></circle>
                         </svg>
                         <div class="ring-text-container">
+                            <span class="ring-caption">CICLO ACTUAL</span>
                             <span id="cycle-day-label" class="cycle-day">Día --</span>
                             <span id="cycle-phase-label" class="cycle-phase">Calculando...</span>
                         </div>
                     </div>
-                    
+
                     <!-- Prediction Text -->
                     <div class="prediction-box">
-                        <p id="countdown-text">Iniciando aplicación...</p>
                         <div id="fertility-status" class="fertility-pill">Fase de ciclo</div>
+                        <p id="countdown-text">Iniciando aplicación...</p>
                     </div>
                 </div>
 
                 <!-- Love Quote Card -->
-                <div class="card quote-card">
-                    <span class="quote-heart">❤️</span>
+                <div class="card quote-card" id="quote-card-interactive" title="Toca para otra frase">
+                    <div class="quote-card-header">
+                        <span class="quote-badge">
+                            <svg class="quote-heart-svg" viewBox="0 0 24 24" fill="currentColor">
+                                <path
+                                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+                            </svg>
+                            Nota para Citlali
+                        </span>
+                        <span class="quote-refresh-hint">
+                            <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                                <path d="M3 3v5h5" />
+                                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                                <path d="M16 16h5v5" />
+                            </svg>
+                        </span>
+                    </div>
                     <p id="dashboard-love-quote" class="dashboard-love-quote">Cargando frase bonita...</p>
                 </div>
 
                 <!-- Quick Actions Card -->
                 <div class="card quick-actions">
-                    <h3 class="gold-title">Registro Rápido</h3>
+                    <div class="card-header-row">
+                        <h3 class="gold-title">Registro Rápido</h3>
+                        <span class="card-subtitle-pill">Hoy</span>
+                    </div>
                     <div class="quick-buttons">
                         <button id="btn-toggle-period" class="action-btn">
-                            <span class="icon-drop">🩸</span>
+                            <span class="btn-icon-wrap">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                                </svg>
+                            </span>
                             <span id="toggle-period-text">Iniciar Período Hoy</span>
                         </button>
                         <button id="btn-log-symptoms" class="action-btn outline">
-                            <span>📝 Registrar Síntomas</span>
+                            <span class="btn-icon-wrap">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 20h9" />
+                                    <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+                                </svg>
+                            </span>
+                            <span>Registrar Síntomas y Ánimo</span>
                         </button>
                     </div>
                 </div>
 
                 <!-- Insight Summary Card -->
                 <div class="card summary-card">
-                    <h3 class="gold-title">Resumen del Ciclo</h3>
+                    <div class="card-header-row">
+                        <h3 class="gold-title">Resumen del Ciclo</h3>
+                    </div>
                     <div class="summary-grid">
                         <div class="summary-item">
-                            <span class="label">Ciclo Promedio</span>
+                            <div class="summary-icon">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 12a9 9 0 1 1-6.219-8.56" />
+                                </svg>
+                            </div>
                             <span id="summary-avg-cycle" class="value">-- días</span>
+                            <span class="label">Ciclo Promedio</span>
                         </div>
                         <div class="summary-item">
-                            <span class="label">Duración Período</span>
+                            <div class="summary-icon Crimson">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                                </svg>
+                            </div>
                             <span id="summary-avg-period" class="value">-- días</span>
+                            <span class="label">Duración Período</span>
                         </div>
                         <div class="summary-item">
-                            <span class="label">Próximo Período</span>
+                            <div class="summary-icon">
+                                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                                    <line x1="16" y1="2" x2="16" y2="6" />
+                                    <line x1="8" y1="2" x2="8" y2="6" />
+                                    <line x1="3" y1="10" x2="21" y2="10" />
+                                </svg>
+                            </div>
                             <span id="summary-next-date" class="value">--/--</span>
+                            <span class="label">Próximo Inicio</span>
                         </div>
                     </div>
                 </div>
@@ -139,11 +259,21 @@
             <section id="section-calendar" class="app-section">
                 <div class="card calendar-container">
                     <div class="calendar-header">
-                        <button id="btn-prev-month" class="nav-month-btn">&larr;</button>
+                        <button id="btn-prev-month" class="nav-month-btn" aria-label="Mes anterior">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="15 18 9 12 15 6"></polyline>
+                            </svg>
+                        </button>
                         <h2 id="calendar-title" class="calendar-month-year">Junio 2026</h2>
-                        <button id="btn-next-month" class="nav-month-btn">&rarr;</button>
+                        <button id="btn-next-month" class="nav-month-btn" aria-label="Mes siguiente">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="9 18 15 12 9 6"></polyline>
+                            </svg>
+                        </button>
                     </div>
-                    
+
                     <div class="weekdays-grid">
                         <div>Dom</div>
                         <div>Lun</div>
@@ -153,7 +283,7 @@
                         <div>Vie</div>
                         <div>Sáb</div>
                     </div>
-                    
+
                     <div id="calendar-days" class="days-grid">
                         <!-- Filled dynamically by JavaScript -->
                     </div>
@@ -161,7 +291,7 @@
 
                 <!-- Calendar Legend -->
                 <div class="card legend-card">
-                    <h4 class="gold-title">Guía de Colores</h4>
+                    <h4 class="gold-title">Guía del Calendario</h4>
                     <div class="legend-grid">
                         <div class="legend-item">
                             <span class="dot period"></span>
@@ -186,31 +316,47 @@
             <!-- SECTION 2.5: MIRROR -->
             <section id="section-mirror" class="app-section">
                 <div class="card mirror-card">
-                    <h3 class="gold-title">Espejo Inteligente</h3>
-                    <p class="section-desc">Usa la cámara frontal de tu celular con luz de relleno para verte claramente.</p>
-                    
+                    <div class="card-header-row" style="width: 100%; justify-content: center;">
+                        <h3 class="gold-title" style="margin-bottom: 4px;">Espejo de Tocador</h3>
+                    </div>
+                    <p class="section-desc">Cámara frontal con aro de iluminación ambiental para verte con claridad en
+                        cualquier lugar.</p>
+
                     <!-- Outer Ring Light simulator -->
                     <div class="mirror-ring-container">
                         <div id="mirror-ring-light" class="mirror-ring-light"></div>
                         <div class="mirror-view-wrapper">
                             <video id="mirror-video" autoplay playsinline muted></video>
                             <div id="mirror-placeholder" class="mirror-placeholder">
-                                <span class="placeholder-icon">✨</span>
-                                <span class="placeholder-text">Espejo apagado</span>
+                                <div class="placeholder-icon-ring">
+                                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor"
+                                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M12 2L14.4 7.2L20 8L16 12L17 17.6L12 15L7 17.6L8 12L4 8L9.6 7.2L12 2Z" />
+                                    </svg>
+                                </div>
+                                <span class="placeholder-text">Espejo en reposo</span>
+                                <span class="placeholder-subtext">Activa la cámara para reflejar</span>
                             </div>
                         </div>
                     </div>
-                    
+
                     <div class="mirror-controls">
                         <button id="btn-toggle-mirror" class="action-btn gold-full" style="width: 100%;">
-                            <span>📹 Encender Espejo</span>
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+                                <circle cx="12" cy="13" r="4" />
+                            </svg>
+                            <span>Encender Espejo</span>
                         </button>
-                        
+
                         <div class="ring-light-settings">
-                            <h4 class="settings-subtitle">Simulador de Aro de Luz</h4>
+                            <h4 class="settings-subtitle">Temperatura del Aro de Luz</h4>
                             <div class="ring-light-buttons">
                                 <button id="btn-ring-off" class="ring-btn active" data-mode="off">Apagado</button>
-                                <button id="btn-ring-white" class="ring-btn" data-mode="white">Luz Blanca</button>
+                                <button id="btn-ring-white" class="ring-btn" data-mode="white">Luz Fría</button>
                                 <button id="btn-ring-warm" class="ring-btn" data-mode="warm">Luz Cálida</button>
                             </div>
                         </div>
@@ -222,109 +368,141 @@
             <section id="section-history" class="app-section">
                 <div class="card history-container">
                     <h3 class="gold-title">Historial de Ciclos</h3>
-                    <p class="section-desc">Historial de los períodos que has registrado. Ayuda a calcular predicciones más precisas.</p>
-                    
+                    <p class="section-desc">Registro cronológico de tus períodos para afinar la precisión de tus
+                        predicciones futuras.</p>
+
                     <div id="history-list" class="history-list">
                         <!-- Filled dynamically by JavaScript -->
-                        <div class="empty-state">No hay períodos registrados aún. Usa el botón "Iniciar Período Hoy" o toca un día en el calendario para registrar.</div>
+                        <div class="empty-state">No hay períodos registrados aún. Usa el botón "Iniciar Período Hoy" o
+                            toca un día en el calendario para registrar.</div>
                     </div>
                 </div>
             </section>
 
-            <!-- SECTION 3.5: OPTIMIZER -->
-            <section id="section-optimize" class="app-section">
+            <!-- SECTION 3.5: OPTIMIZER (Oculto temporalmente) -->
+            <section id="section-optimize" class="app-section" style="display: none !important;">
                 <!-- Usage stats permission alert -->
                 <div id="optimize-permission-card" class="card danger-zone hidden">
                     <h3 class="red-title">Permiso Requerido</h3>
-                    <p class="setting-desc" style="color: var(--text-primary);">Para poder escanear el tamaño exacto de la caché y la memoria de las aplicaciones instaladas, Ciserli requiere el permiso de <strong>Acceso a Estadísticas de Uso</strong>.</p>
+                    <p class="setting-desc">Para analizar con precisión la memoria caché de tus aplicaciones instaladas,
+                        Ciserli necesita acceso a <strong>Estadísticas de Uso</strong>.</p>
                     <button id="btn-request-optimize-permission" class="action-btn danger outline" style="width: 100%;">
-                        <span>🔑 Otorgar Permiso de Uso</span>
+                        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                        </svg>
+                        <span>Otorgar Permiso de Uso</span>
                     </button>
                 </div>
 
                 <!-- Main dashboard optimization status -->
                 <div class="dashboard-card optimize-dashboard">
+                    <div class="ring-aura"></div>
                     <!-- Ring indicator for RAM or Optimization Score -->
                     <div class="status-ring-container">
+                        <svg class="status-ring-decor" viewBox="0 0 220 220">
+                            <circle cx="110" cy="110" r="102" fill="none" stroke="currentColor" stroke-width="0.75"
+                                stroke-dasharray="3 6" opacity="0.25" />
+                        </svg>
                         <svg class="status-ring optimize-ring" viewBox="0 0 200 200">
                             <circle class="ring-bg" cx="100" cy="100" r="85"></circle>
-                            <circle id="optimize-ring-fill" class="ring-fill" cx="100" cy="100" r="85" stroke-dasharray="534" stroke-dashoffset="534"></circle>
+                            <circle id="optimize-ring-fill" class="ring-fill" cx="100" cy="100" r="85"
+                                stroke-dasharray="534" stroke-dashoffset="534"></circle>
                         </svg>
                         <div class="ring-text-container">
+                            <span class="ring-caption">RENDIMIENTO</span>
                             <span id="optimize-score" class="cycle-day">--</span>
                             <span id="optimize-status" class="cycle-phase">Cargando...</span>
                         </div>
                     </div>
-                    
+
                     <div class="prediction-box">
-                        <p id="optimize-desc">Escanea tu dispositivo para liberar caché y memoria RAM.</p>
-                        <div id="optimize-info-badge" class="fertility-pill">Dispositivo</div>
+                        <div id="optimize-info-badge" class="fertility-pill">Salud del Dispositivo</div>
+                        <p id="optimize-desc">Analiza y libera memoria caché y procesos en segundo plano.</p>
                     </div>
                 </div>
 
                 <!-- Quick actions -->
                 <div class="card">
-                    <h3 class="gold-title">Limpieza Rápida</h3>
-                    <div class="quick-buttons" style="display: flex; flex-direction: column; gap: 10px;">
-                        <div style="display: flex; gap: 10px;">
-                            <button id="btn-force-stop" class="action-btn" disabled style="flex: 1;">
-                                <span class="icon-drop">🛑</span>
-                                <span id="btn-force-stop-text">Forzar Detención</span>
+                    <h3 class="gold-title">Mantenimiento Rápido</h3>
+                    <div class="quick-buttons optimize-actions-layout">
+                        <div class="optimize-dual-row">
+                            <button id="btn-force-stop" class="action-btn" disabled>
+                                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <rect x="9" y="9" width="6" height="6" rx="1" />
+                                </svg>
+                                <span id="btn-force-stop-text">Detener Apps</span>
                             </button>
-                            <button id="btn-clear-cache" class="action-btn" disabled style="flex: 1;">
-                                <span class="icon-drop">🧹</span>
-                                <span id="btn-clear-cache-text">Borrar Caché</span>
+                            <button id="btn-clear-cache" class="action-btn" disabled>
+                                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 6h18" />
+                                    <path
+                                        d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+                                </svg>
+                                <span id="btn-clear-cache-text">Limpiar Caché</span>
                             </button>
                         </div>
                         <button id="btn-rescan-optimize" class="action-btn outline">
-                            <span>🔄 Buscar Caché y Apps</span>
+                            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                                <path d="M3 3v5h5" />
+                                <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                                <path d="M16 16h5v5" />
+                            </svg>
+                            <span>Escanear Caché y Aplicaciones</span>
                         </button>
                     </div>
                 </div>
 
                 <!-- Optimization scanning animation overlay -->
-                <div id="optimize-scan-loading" class="card hidden" style="text-align: center; padding: 30px;">
-                    <div class="splash-spinner" style="margin: 0 auto 15px auto; width: 40px; height: 40px; border-top-color: var(--gold-primary);"></div>
-                    <h4 style="color: var(--gold-light); margin-bottom: 5px;">Escaneando caché de aplicaciones...</h4>
-                    <p id="optimize-scan-current" class="helper-text">Analizando paquetes del sistema...</p>
+                <div id="optimize-scan-loading" class="card hidden optimize-loading-card">
+                    <div class="splash-spinner"></div>
+                    <h4 class="scan-loading-title">Analizando aplicaciones...</h4>
+                    <p id="optimize-scan-current" class="helper-text">Calculando almacenamiento y paquetes del
+                        sistema...</p>
                 </div>
 
                 <!-- Scan Results Lists -->
                 <div id="optimize-results-card" class="card hidden">
-                    <h3 class="gold-title">Detalles del Almacenamiento</h3>
-                    
-                    <div class="summary-grid" style="margin-bottom: 20px;">
+                    <h3 class="gold-title">Detalles de Almacenamiento</h3>
+
+                    <div class="summary-grid" style="margin-bottom: 18px;">
                         <div class="summary-item">
-                            <span class="label">Caché Total</span>
                             <span id="optimize-total-cache" class="value">-- MB</span>
+                            <span class="label">Caché Total</span>
                         </div>
                         <div class="summary-item">
-                            <span class="label">Apps Escaneadas</span>
                             <span id="optimize-total-apps" class="value">--</span>
+                            <span class="label">Apps Detectadas</span>
                         </div>
                         <div class="summary-item">
-                            <span class="label">Último Análisis</span>
                             <span id="optimize-last-time" class="value">Nunca</span>
+                            <span class="label">Último Escaneo</span>
                         </div>
                     </div>
 
                     <!-- Device Storage Progress Bar -->
-                    <div class="storage-bar-container" style="margin-bottom: 20px; padding: 15px; border: 1.5px solid #000000; border-radius: 12px; background: #FFFFFF;">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-                            <span class="label" style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; font-family: inherit;">Almacenamiento del Teléfono</span>
-                            <span id="storage-text-value" style="font-size: 0.8rem; font-weight: 700; color: var(--gold-primary); font-family: inherit;">-- GB / -- GB</span>
+                    <div class="storage-bar-container">
+                        <div class="storage-bar-header">
+                            <span class="storage-bar-label">Espacio del Dispositivo</span>
+                            <span id="storage-text-value" class="storage-bar-value">-- GB / -- GB</span>
                         </div>
-                        <div class="storage-progress" style="width: 100%; height: 10px; background: rgba(0, 0, 0, 0.05); border: 1.5px solid #000000; border-radius: 6px; overflow: hidden; position: relative;">
-                            <div id="storage-progress-fill" style="width: 0%; height: 100%; background: var(--gold-gradient); transition: width 0.8s ease-in-out;"></div>
+                        <div class="storage-progress">
+                            <div id="storage-progress-fill" class="storage-progress-fill"></div>
                         </div>
                     </div>
 
                     <div class="settings-group">
-                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-                            <h4 style="font-size: 0.8rem; text-transform: uppercase; color: var(--gold-primary); margin: 0; font-family: inherit;">Aplicaciones Detectadas</h4>
-                            <button id="btn-toggle-all-apps" style="background: none; border: none; color: var(--gold-primary); font-size: 0.75rem; font-weight: 600; cursor: pointer; text-decoration: underline; font-family: inherit; outline: none; padding: 0;">Deseleccionar Todo</button>
+                        <div class="apps-list-header">
+                            <h4>Aplicaciones con Caché</h4>
+                            <button id="btn-toggle-all-apps" class="text-link-btn">Deseleccionar Todo</button>
                         </div>
-                        <div id="optimize-apps-list" class="history-list" style="max-height: 350px; overflow-y: auto;">
+                        <div id="optimize-apps-list" class="history-list optimize-apps-scroll">
                             <!-- Filled dynamically by JavaScript -->
                         </div>
                     </div>
@@ -336,115 +514,204 @@
                 <!-- Average Cycle and Period Settings -->
                 <div class="card settings-card">
                     <h3 class="gold-title">Parámetros del Ciclo</h3>
-                    
+
                     <div class="setting-group">
-                        <label for="input-cycle-length">Duración promedio del ciclo (días)</label>
+                        <label for="input-cycle-length">Duración habitual del ciclo</label>
                         <div class="input-number-wrapper">
                             <input type="number" id="input-cycle-length" min="20" max="45" value="28">
                             <span class="unit">días</span>
                         </div>
-                        <small class="helper-text">Tiempo entre el primer día de un período y el primer día del siguiente (normalmente 28 días).</small>
+                        <small class="helper-text">Intervalo entre el primer día de un período y el inicio del siguiente
+                            (promedio: 28 días).</small>
                     </div>
 
                     <div class="setting-group">
-                        <label for="input-period-length">Duración promedio del período (días)</label>
+                        <label for="input-period-length">Duración habitual del período</label>
                         <div class="input-number-wrapper">
-                            <input type="number" id="input-period-length" min="2" max="12" value="5">
+                            <input type="number" id="input-period-length" min="2" max="12" value="4">
                             <span class="unit">días</span>
                         </div>
-                        <small class="helper-text">Cuántos días suele durar el sangrado (normalmente 5 días).</small>
+                        <small class="helper-text">Días habituales de sangrado en cada ciclo (promedio: 4 días).</small>
                     </div>
-                    
-                    <button id="btn-save-settings" class="action-btn gold-full">Guardar Configuración</button>
+
+                    <button id="btn-save-settings" class="action-btn gold-full">Guardar Parámetros</button>
                 </div>
 
                 <!-- Mascot Settings (Sheshe Card) -->
                 <div class="card settings-card">
-                    <h3 class="gold-title">Mascota Virtual (Sheshe)</h3>
-                    <p class="setting-desc">Activa un tierno gatito animado que te acompañará en tu pantalla.</p>
-                    
-                    <div class="setting-group" style="flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-                        <label for="switch-cat-local" style="font-weight: 500; cursor: pointer; flex: 1;">Mostrar gatito en la app</label>
-                        <input type="checkbox" id="switch-cat-local" checked style="width: 20px; height: 20px; cursor: pointer; accent-color: var(--gold-primary);">
+                    <div class="card-header-row">
+                        <h3 class="gold-title">Mascota Virtual &bull; Sheshe</h3>
+                        <span class="card-subtitle-pill">Compañero</span>
+                    </div>
+                    <p class="setting-desc">Personaliza a tu gatito interactivo y cuida de su bienestar mientras te
+                        acompaña.</p>
+
+                    <div class="switch-row">
+                        <div class="switch-info">
+                            <label for="switch-cat-local">Mostrar a Sheshe en la app</label>
+                            <small class="helper-text">Camina, duerme y te dedica frases bonitas al tocarlo.</small>
+                        </div>
+                        <label class="ios-switch">
+                            <input type="checkbox" id="switch-cat-local" checked>
+                            <span class="ios-slider"></span>
+                        </label>
                     </div>
 
-                    <div class="setting-group" style="flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 5px;">
-                        <label for="switch-cat-overlay" style="font-weight: 500; cursor: pointer; flex: 1;">Superposición (Fuera de la app)</label>
-                        <input type="checkbox" id="switch-cat-overlay" style="width: 20px; height: 20px; cursor: pointer; accent-color: var(--gold-primary);">
-                    </div>
-                    <small class="helper-text" style="margin-bottom: 15px; display: block;">Muestra al gatito sobre tu pantalla de inicio y otras apps (requiere habilitar permiso de sistema).</small>
-
-                    <div class="setting-group" style="flex-direction: row; justify-content: space-between; align-items: center; margin-bottom: 5px;">
-                        <label for="switch-cat-hide-games" style="font-weight: 500; cursor: pointer; flex: 1;">Ocultar al abrir juegos</label>
-                        <input type="checkbox" id="switch-cat-hide-games" style="width: 20px; height: 20px; cursor: pointer; accent-color: var(--gold-primary);">
-                    </div>
-                    <small class="helper-text" style="margin-bottom: 15px; display: block;">Oculta automáticamente al gatito cuando abras un juego en tu celular (requiere acceso de uso).</small>
-
-                    <div class="setting-group">
-                        <label for="select-cat-skin">Aspecto del gatito</label>
-                        <select id="select-cat-skin" style="background: #ffffff; border: 1.5px solid #000000; border-radius: 10px; padding: 10px 12px; color: var(--text-primary); font-family: inherit; font-size: 0.95rem; font-weight: 500; outline: none; width: 100%;">
-                            <option value="patched">Sheshe Manchado (Blanco con Negro)</option>
-                            <option value="orange">Naranjito (Naranja Atigrado)</option>
-                            <option value="white">Copito de Nieve (Blanco)</option>
-                            <option value="black">Sheshe Negro (Gatito Negro)</option>
-                            <option value="calico">Calicó (Tricolor)</option>
-                        </select>
+                    <div class="switch-row">
+                        <div class="switch-info">
+                            <label for="switch-cat-overlay">Superposición en pantalla</label>
+                            <small class="helper-text">Muestra a Sheshe sobre otras aplicaciones de tu teléfono.</small>
+                        </div>
+                        <label class="ios-switch">
+                            <input type="checkbox" id="switch-cat-overlay">
+                            <span class="ios-slider"></span>
+                        </label>
                     </div>
 
-                    <div class="setting-group">
-                        <label for="select-cat-size">Tamaño del gatito</label>
-                        <select id="select-cat-size" style="background: #ffffff; border: 1.5px solid #000000; border-radius: 10px; padding: 10px 12px; color: var(--text-primary); font-family: inherit; font-size: 0.95rem; font-weight: 500; outline: none; width: 100%;">
-                            <option value="small">Pequeño</option>
-                            <option value="medium" selected>Mediano</option>
-                            <option value="large">Grande</option>
-                        </select>
+                    <div class="switch-row">
+                        <div class="switch-info">
+                            <label for="switch-cat-hide-games">Pausar al abrir juegos</label>
+                            <small class="helper-text">Oculta la superposición automáticamente durante partidas.</small>
+                        </div>
+                        <label class="ios-switch">
+                            <input type="checkbox" id="switch-cat-hide-games">
+                            <span class="ios-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="settings-two-col">
+                        <div class="setting-group">
+                            <label for="select-cat-skin">Pelaje</label>
+                            <div class="select-wrapper">
+                                <select id="select-cat-skin">
+                                    <option value="patched">Manchado</option>
+                                    <option value="orange">Naranjito</option>
+                                    <option value="white">Copito Blanco</option>
+                                    <option value="black">Smoking Negro</option>
+                                    <option value="calico">Calicó Tricolor</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="setting-group">
+                            <label for="select-cat-size">Tamaño</label>
+                            <div class="select-wrapper">
+                                <select id="select-cat-size">
+                                    <option value="small">Pequeño</option>
+                                    <option value="medium" selected>Mediano</option>
+                                    <option value="large">Grande</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
 
                     <!-- Cat Actions -->
-                    <h4 class="gold-title" style="font-size:0.85rem; margin-top:10px;">Cuidados rápidos</h4>
-                    <div class="quick-buttons" style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                        <button id="btn-cat-feed" class="action-btn outline small" style="padding:8px;font-size:0.75rem;">🍖 Alimentar</button>
-                        <button id="btn-cat-play" class="action-btn outline small" style="padding:8px;font-size:0.75rem;">🎾 Jugar</button>
-                        <button id="btn-cat-bathe" class="action-btn outline small" style="padding:8px;font-size:0.75rem;">🛁 Bañar</button>
-                        <button id="btn-cat-sleep" class="action-btn outline small" style="padding:8px;font-size:0.75rem;">💤 Dormir</button>
+                    <h4 class="subsection-label">Cuidados y Mimos</h4>
+                    <div class="cat-care-grid">
+                        <button id="btn-cat-feed" class="cat-care-btn">
+                            <span class="care-icon">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+                                    <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+                                    <line x1="6" y1="1" x2="6" y2="4" />
+                                    <line x1="10" y1="1" x2="10" y2="4" />
+                                    <line x1="14" y1="1" x2="14" y2="4" />
+                                </svg>
+                            </span>
+                            <span>Alimentar</span>
+                        </button>
+                        <button id="btn-cat-play" class="cat-care-btn">
+                            <span class="care-icon">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10" />
+                                    <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+                                    <path d="M2 12h20" />
+                                </svg>
+                            </span>
+                            <span>Jugar</span>
+                        </button>
+                        <button id="btn-cat-bathe" class="cat-care-btn">
+                            <span class="care-icon">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.683 3 4 3.683 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5" />
+                                    <line x1="10" y1="5" x2="8" y2="7" />
+                                    <line x1="2" y1="12" x2="22" y2="12" />
+                                </svg>
+                            </span>
+                            <span>Bañar</span>
+                        </button>
+                        <button id="btn-cat-sleep" class="cat-care-btn">
+                            <span class="care-icon">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+                                    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                                </svg>
+                            </span>
+                            <span>Dormir</span>
+                        </button>
                     </div>
 
                     <!-- Cat Accessories -->
-                    <h4 class="gold-title" style="font-size:0.85rem; margin-top:15px;">Accesorios</h4>
-                    <div class="setting-group">
-                        <label for="select-cat-hat">🎩 Sombrero</label>
-                        <select id="select-cat-hat" style="background: #ffffff; border: 1.5px solid #000000; border-radius: 10px; padding: 10px 12px; color: var(--text-primary); font-family: inherit; font-size: 0.95rem; font-weight: 500; outline: none; width: 100%;">
-                            <option value="no">No</option>
-                            <option value="yes">Sí</option>
-                        </select>
-                    </div>
-                    <div class="setting-group">
-                        <label for="select-cat-bow">🎀 Moño</label>
-                        <select id="select-cat-bow" style="background: #ffffff; border: 1.5px solid #000000; border-radius: 10px; padding: 10px 12px; color: var(--text-primary); font-family: inherit; font-size: 0.95rem; font-weight: 500; outline: none; width: 100%;">
-                            <option value="no">No</option>
-                            <option value="yes">Sí</option>
-                        </select>
-                    </div>
-                    <div class="setting-group">
-                        <label for="select-cat-glasses">👓 Lentes</label>
-                        <select id="select-cat-glasses" style="background: #ffffff; border: 1.5px solid #000000; border-radius: 10px; padding: 10px 12px; color: var(--text-primary); font-family: inherit; font-size: 0.95rem; font-weight: 500; outline: none; width: 100%;">
-                            <option value="no">No</option>
-                            <option value="yes">Sí</option>
-                        </select>
+                    <h4 class="subsection-label">Accesorios</h4>
+                    <div class="accessories-grid">
+                        <div class="accessory-card">
+                            <label for="select-cat-hat">Sombrero</label>
+                            <div class="select-wrapper compact">
+                                <select id="select-cat-hat">
+                                    <option value="no">Sin uso</option>
+                                    <option value="yes">Puesto</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="accessory-card">
+                            <label for="select-cat-bow">Moño</label>
+                            <div class="select-wrapper compact">
+                                <select id="select-cat-bow">
+                                    <option value="no">Sin uso</option>
+                                    <option value="yes">Puesto</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="accessory-card">
+                            <label for="select-cat-glasses">Lentes</label>
+                            <div class="select-wrapper compact">
+                                <select id="select-cat-glasses">
+                                    <option value="no">Sin uso</option>
+                                    <option value="yes">Puestos</option>
+                                </select>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-
-
                 <!-- Backup & Restore -->
                 <div class="card settings-card">
-                    <h3 class="gold-title">Copia de Seguridad</h3>
-                    <p class="setting-desc">Todos los datos se guardan de forma privada en tu teléfono. Descarga una copia de seguridad para no perderlos si cambias de celular.</p>
-                    
+                    <h3 class="gold-title">Respaldo y Privacidad</h3>
+                    <p class="setting-desc">Tus datos se almacenan de forma segura en tu dispositivo. Puedes exportar
+                        una copia de respaldo en cualquier momento.</p>
+
                     <div class="backup-buttons">
-                        <button id="btn-export" class="action-btn outline small">📤 Exportar Datos (JSON)</button>
+                        <button id="btn-export" class="action-btn outline small">
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="7 10 12 15 17 10" />
+                                <line x1="12" y1="15" x2="12" y2="3" />
+                            </svg>
+                            <span>Exportar Copia (JSON)</span>
+                        </button>
                         <label for="file-import" class="action-btn outline small file-label">
-                            📥 Importar Datos (JSON)
+                            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="17 8 12 3 7 8" />
+                                <line x1="12" y1="3" x2="12" y2="15" />
+                            </svg>
+                            <span>Importar Copia (JSON)</span>
                             <input type="file" id="file-import" accept=".json" style="display:none">
                         </label>
                     </div>
@@ -452,58 +719,86 @@
 
                 <!-- App Update Settings -->
                 <div class="card settings-card">
-                    <h3 class="gold-title">Actualización</h3>
-                    <p class="setting-desc">Verifica si hay una nueva versión disponible para Ciserli.<br><span id="app-current-version" style="font-weight: 600; color: var(--gold-light); font-size: 0.75rem; display: block; margin-top: 5px;">Versión actual: Cargando...</span></p>
-                    <button id="btn-check-update" class="action-btn outline small">🔄 Buscar Actualización</button>
+                    <h3 class="gold-title">Versión de la Aplicación</h3>
+                    <p class="setting-desc">Comprueba si existen nuevas mejoras disponibles para Ciserli.<span
+                            id="app-current-version" class="version-pill">Versión actual: Cargando...</span></p>
+                    <button id="btn-check-update" class="action-btn outline small" style="width: 100%;">
+                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                            <path d="M3 3v5h5" />
+                            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+                            <path d="M16 16h5v5" />
+                        </svg>
+                        <span>Buscar Actualización</span>
+                    </button>
                 </div>
-
-
             </section>
         </main>
 
         <!-- Navigation Bar -->
         <nav class="app-nav">
             <button class="nav-tab active" data-target="section-dashboard">
-                <svg viewBox="0 0 24 24" class="nav-icon">
-                    <path d="M12 3L4 9v11h6v-6h4v6h6V9L12 3z"/>
+                <span class="nav-pill"></span>
+                <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V9.5z" />
                 </svg>
                 <span>Inicio</span>
             </button>
             <button class="nav-tab" data-target="section-calendar">
-                <svg viewBox="0 0 24 24" class="nav-icon">
-                    <path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z"/>
+                <span class="nav-pill"></span>
+                <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="18" rx="3" ry="3" />
+                    <line x1="16" y1="2" x2="16" y2="6" />
+                    <line x1="8" y1="2" x2="8" y2="6" />
+                    <line x1="3" y1="10" x2="21" y2="10" />
                 </svg>
                 <span>Calendario</span>
             </button>
             <button class="nav-tab" data-target="section-mirror">
-                <svg viewBox="0 0 24 24" class="nav-icon">
-                    <path d="M12 2C8.69 2 6 4.69 6 8c0 2.97 2.16 5.43 5 5.91V19h-2c-.55 0-1 .45-1 1s.45 1 1 1h6c.55 0 1-.45 1-1s-.45-1-1-1h-2v-5.09c2.84-.48 5-2.94 5-5.91 0-3.31-2.69-6-6-6zm0 10c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/>
+                <span class="nav-pill"></span>
+                <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="10" r="7" />
+                    <line x1="12" y1="17" x2="12" y2="21" />
+                    <line x1="8" y1="21" x2="16" y2="21" />
                 </svg>
                 <span>Espejo</span>
             </button>
             <button class="nav-tab" data-target="section-history">
-                <svg viewBox="0 0 24 24" class="nav-icon">
-                    <path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/>
+                <span class="nav-pill"></span>
+                <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9" />
+                    <polyline points="12 7 12 12 15.5 14" />
                 </svg>
                 <span>Historial</span>
             </button>
-            <button class="nav-tab" data-target="section-optimize">
-                <svg viewBox="0 0 24 24" class="nav-icon">
-                    <path d="M19.36 2.72c-.78-.78-2.05-.78-2.83 0l-3.53 3.53-2.12-2.12c-.78-.78-2.05-.78-2.83 0L3.53 8.66c-.78.78-.78 2.05 0 2.83l3.54 3.53-4.95 4.95a1 1 0 000 1.41l2.12 2.12c.39.39.9.59 1.41.59s1.02-.2 1.41-.59l4.95-4.95 3.53 3.54c.78.78 2.05.78 2.83 0l4.53-4.53c.78-.78.78-2.05 0-2.83l-2.12-2.12 3.53-3.53c.78-.78.78-2.05 0-2.83l-1.41-1.41z"/>
+            <button class="nav-tab" data-target="section-optimize" style="display: none !important;">
+                <span class="nav-pill"></span>
+                <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
                 </svg>
                 <span>Optimizar</span>
             </button>
             <button class="nav-tab" data-target="section-settings">
-                <svg viewBox="0 0 24 24" class="nav-icon">
-                    <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62"/>
+                <span class="nav-pill"></span>
+                <svg viewBox="0 0 24 24" class="nav-icon" fill="none" stroke="currentColor" stroke-width="1.8"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="3" />
+                    <path
+                        d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
                 </svg>
-                <span>Configurar</span>
+                <span>Ajustes</span>
             </button>
         </nav>
 
         <!-- Floating In-App Cat -->
         <div id="local-cat-container" class="local-cat-container hidden">
-            <div id="local-cat-bubble" class="local-cat-bubble">¡Hola Citlali! ❤️</div>
+            <div id="local-cat-bubble" class="local-cat-bubble">¡Hola Citlali!</div>
             <div id="local-cat-wrapper" class="state-idle">
                 <svg class="cat-svg" viewBox="0 0 100 90" xmlns="http://www.w3.org/2000/svg">
                     <defs>
@@ -519,183 +814,247 @@
 
                     <g class="cat-front-view">
                         <!-- Tail -->
-                        <path class="cat-tail" d="M 64,72 C 73,74 81,68 83,58 C 85,48 78,43 74,43 C 71,43 71,47 74,49 C 77,51 78,56 76,61 C 74,66 69,68 64,68 Z" fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-                        <path class="cat-patches tail-stripe-1" d="M 74,71 C 76,70 77,69 78,67" stroke="var(--patch-1-color)" stroke-width="1.5" stroke-linecap="round" fill="none" style="display: var(--has-patches);"/>
-                        <path class="cat-patches tail-stripe-2" d="M 78,64 C 79,62 80,60 80,58" stroke="var(--patch-1-color)" stroke-width="1.5" stroke-linecap="round" fill="none" style="display: var(--has-patches);"/>
-                        <path class="cat-patches tail-stripe-3" d="M 78,53 C 77,51 76,50 74,49" stroke="var(--patch-1-color)" stroke-width="1.5" stroke-linecap="round" fill="none" style="display: var(--has-patches);"/>
+                        <path class="cat-tail"
+                            d="M 64,72 C 73,74 81,68 83,58 C 85,48 78,43 74,43 C 71,43 71,47 74,49 C 77,51 78,56 76,61 C 74,66 69,68 64,68 Z"
+                            fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1.2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                        <path class="cat-patches tail-stripe-1" d="M 74,71 C 76,70 77,69 78,67"
+                            stroke="var(--patch-1-color)" stroke-width="1.5" stroke-linecap="round" fill="none"
+                            style="display: var(--has-patches);" />
+                        <path class="cat-patches tail-stripe-2" d="M 78,64 C 79,62 80,60 80,58"
+                            stroke="var(--patch-1-color)" stroke-width="1.5" stroke-linecap="round" fill="none"
+                            style="display: var(--has-patches);" />
+                        <path class="cat-patches tail-stripe-3" d="M 78,53 C 77,51 76,50 74,49"
+                            stroke="var(--patch-1-color)" stroke-width="1.5" stroke-linecap="round" fill="none"
+                            style="display: var(--has-patches);" />
 
                         <!-- Back Paws -->
                         <g class="cat-paw paw-back-left">
-                            <path d="M 32,65 C 25,69 25,79 32,79 C 36,79 37,74 34,70" fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1" />
-                            <ellipse cx="30" cy="79" rx="5" ry="3" fill="var(--skin-paw)" stroke="var(--stroke-color)" stroke-width="0.8" />
+                            <path d="M 32,65 C 25,69 25,79 32,79 C 36,79 37,74 34,70" fill="url(#body-grad-local)"
+                                stroke="var(--stroke-color)" stroke-width="1" />
+                            <ellipse cx="30" cy="79" rx="5" ry="3" fill="var(--skin-paw)" stroke="var(--stroke-color)"
+                                stroke-width="0.8" />
                         </g>
                         <g class="cat-paw paw-back-right">
-                            <path d="M 68,65 C 75,69 75,79 68,79 C 64,79 63,74 66,70" fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1" />
-                            <ellipse cx="70" cy="79" rx="5" ry="3" fill="var(--skin-paw)" stroke="var(--stroke-color)" stroke-width="0.8" />
+                            <path d="M 68,65 C 75,69 75,79 68,79 C 64,79 63,74 66,70" fill="url(#body-grad-local)"
+                                stroke="var(--stroke-color)" stroke-width="1" />
+                            <ellipse cx="70" cy="79" rx="5" ry="3" fill="var(--skin-paw)" stroke="var(--stroke-color)"
+                                stroke-width="0.8" />
                         </g>
 
                         <!-- Body -->
-                        <path class="cat-body" d="M 36,46 C 30,48 26,54 26,62 C 26,71 31,78 31,82 C 36,85 64,85 69,82 C 69,78 74,71 74,62 C 74,54 70,48 64,46 Z" fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1.5" stroke-linejoin="round" />
+                        <path class="cat-body"
+                            d="M 36,46 C 30,48 26,54 26,62 C 26,71 31,78 31,82 C 36,85 64,85 69,82 C 69,78 74,71 74,62 C 74,54 70,48 64,46 Z"
+                            fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1.5"
+                            stroke-linejoin="round" />
 
                         <!-- Body stripes -->
-                        <path class="cat-patches body-stripe-l1" d="M 29,62 Q 32,63 34,61" stroke="var(--patch-1-color)" stroke-width="1.5" stroke-linecap="round" fill="none" style="display: var(--has-patches);"/>
-                        <path class="cat-patches body-stripe-l2" d="M 27,69 Q 30,70 33,67" stroke="var(--patch-1-color)" stroke-width="1.5" stroke-linecap="round" fill="none" style="display: var(--has-patches);"/>
-                        <path class="cat-patches body-stripe-r1" d="M 71,62 Q 68,63 66,61" stroke="var(--patch-1-color)" stroke-width="1.5" stroke-linecap="round" fill="none" style="display: var(--has-patches);"/>
-                        <path class="cat-patches body-stripe-r2" d="M 73,69 Q 70,70 67,67" stroke="var(--patch-1-color)" stroke-width="1.5" stroke-linecap="round" fill="none" style="display: var(--has-patches);"/>
+                        <path class="cat-patches body-stripe-l1" d="M 29,62 Q 32,63 34,61" stroke="var(--patch-1-color)"
+                            stroke-width="1.5" stroke-linecap="round" fill="none"
+                            style="display: var(--has-patches);" />
+                        <path class="cat-patches body-stripe-l2" d="M 27,69 Q 30,70 33,67" stroke="var(--patch-1-color)"
+                            stroke-width="1.5" stroke-linecap="round" fill="none"
+                            style="display: var(--has-patches);" />
+                        <path class="cat-patches body-stripe-r1" d="M 71,62 Q 68,63 66,61" stroke="var(--patch-1-color)"
+                            stroke-width="1.5" stroke-linecap="round" fill="none"
+                            style="display: var(--has-patches);" />
+                        <path class="cat-patches body-stripe-r2" d="M 73,69 Q 70,70 67,67" stroke="var(--patch-1-color)"
+                            stroke-width="1.5" stroke-linecap="round" fill="none"
+                            style="display: var(--has-patches);" />
 
                         <!-- Fluffy white chest bib -->
-                        <path class="cat-chest" d="M 42,46 C 42,48 38,55 42,62 C 45,66 55,66 58,62 C 62,55 58,48 58,46 C 54,48 46,48 42,46 Z" fill="var(--chest-color)" stroke="var(--stroke-color)" stroke-width="0.8" />
+                        <path class="cat-chest"
+                            d="M 42,46 C 42,48 38,55 42,62 C 45,66 55,66 58,62 C 62,55 58,48 58,46 C 54,48 46,48 42,46 Z"
+                            fill="var(--chest-color)" stroke="var(--stroke-color)" stroke-width="0.8" />
 
                         <!-- Front Paws -->
                         <g class="cat-paw paw-front-left">
-                            <path d="M 36,52 C 34,60 32,70 35,79 C 36,81 43,81 44,79 C 45,70 42,60 41,52 Z" fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1" />
-                            <ellipse cx="40" cy="79" rx="5.5" ry="3.5" fill="var(--skin-paw)" stroke="var(--stroke-color)" stroke-width="0.8" />
+                            <path d="M 36,52 C 34,60 32,70 35,79 C 36,81 43,81 44,79 C 45,70 42,60 41,52 Z"
+                                fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1" />
+                            <ellipse cx="40" cy="79" rx="5.5" ry="3.5" fill="var(--skin-paw)"
+                                stroke="var(--stroke-color)" stroke-width="0.8" />
                         </g>
                         <g class="cat-paw paw-front-right">
-                            <path d="M 56,52 C 55,60 52,70 55,79 C 56,81 63,81 64,79 C 66,70 64,60 61,52 Z" fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1" />
-                            <ellipse cx="60" cy="79" rx="5.5" ry="3.5" fill="var(--skin-paw)" stroke="var(--stroke-color)" stroke-width="0.8" />
+                            <path d="M 56,52 C 55,60 52,70 55,79 C 56,81 63,81 64,79 C 66,70 64,60 61,52 Z"
+                                fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1" />
+                            <ellipse cx="60" cy="79" rx="5.5" ry="3.5" fill="var(--skin-paw)"
+                                stroke="var(--stroke-color)" stroke-width="0.8" />
                         </g>
 
                         <!-- Head Group -->
                         <g class="cat-head">
                             <!-- Left Ear -->
-                            <path class="cat-ear ear-left" d="M 35,19 L 26,5 L 43,11 Z" fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-                            <path class="cat-ear-inner ear-inner-left" d="M 35,17 L 28,8 L 41,12 Z" fill="var(--ear-inner)" />
+                            <path class="cat-ear ear-left" d="M 35,19 L 26,5 L 43,11 Z" fill="url(#body-grad-local)"
+                                stroke="var(--stroke-color)" stroke-width="1.2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path class="cat-ear-inner ear-inner-left" d="M 35,17 L 28,8 L 41,12 Z"
+                                fill="var(--ear-inner)" />
                             <!-- Right Ear -->
-                            <path class="cat-ear ear-right" d="M 65,19 L 74,5 L 57,11 Z" fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
-                            <path class="cat-ear-inner ear-inner-right" d="M 65,17 L 72,8 L 59,12 Z" fill="var(--ear-inner)" />
+                            <path class="cat-ear ear-right" d="M 65,19 L 74,5 L 57,11 Z" fill="url(#body-grad-local)"
+                                stroke="var(--stroke-color)" stroke-width="1.2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                            <path class="cat-ear-inner ear-inner-right" d="M 65,17 L 72,8 L 59,12 Z"
+                                fill="var(--ear-inner)" />
 
                             <!-- Head Base -->
-                            <path class="cat-head-base" d="M 50,13 C 41,13 34,19 32,27 C 30,34 33,42 39,46 L 61,46 C 67,42 70,34 68,27 C 66,19 59,13 50,13 Z" fill="url(#head-grad-local)" stroke="var(--stroke-color)" stroke-width="1.5" stroke-linejoin="round" />
+                            <path class="cat-head-base"
+                                d="M 50,13 C 41,13 34,19 32,27 C 30,34 33,42 39,46 L 61,46 C 67,42 70,34 68,27 C 66,19 59,13 50,13 Z"
+                                fill="url(#head-grad-local)" stroke="var(--stroke-color)" stroke-width="1.5"
+                                stroke-linejoin="round" />
 
                             <!-- Cheeks (Blush) -->
                             <circle cx="36" cy="34" r="3" fill="var(--blush-color)" opacity="0.7" />
                             <circle cx="64" cy="34" r="3" fill="var(--blush-color)" opacity="0.7" />
 
                             <!-- Eyes -->
-                            <!-- Left Eye -->
                             <g class="cat-eye-group eye-left">
                                 <g class="eye-open">
-                                    <ellipse cx="41.5" cy="27.5" rx="5" ry="4.5" transform="rotate(-6 41.5 27.5)" fill="var(--eye-color)" stroke="var(--stroke-color)" stroke-width="0.8" />
+                                    <ellipse cx="41.5" cy="27.5" rx="5" ry="4.5" transform="rotate(-6 41.5 27.5)"
+                                        fill="var(--eye-color)" stroke="var(--stroke-color)" stroke-width="0.8" />
                                     <ellipse cx="41.5" cy="27.5" rx="1.6" ry="3.8" fill="#111111" />
                                     <circle cx="40" cy="25.5" r="1.2" fill="#ffffff" />
                                     <circle cx="43" cy="29.5" r="0.6" fill="#ffffff" />
                                 </g>
-                                <path class="eye-closed" d="M 37 28 Q 41.5 31.5 46 28" stroke="var(--face-details)" stroke-width="2" fill="none" stroke-linecap="round" />
-                                <path class="eye-happy" d="M 37 29 Q 41.5 25.5 46 29" stroke="var(--face-details)" stroke-width="2" fill="none" stroke-linecap="round" />
+                                <path class="eye-closed" d="M 37 28 Q 41.5 31.5 46 28" stroke="var(--face-details)"
+                                    stroke-width="2" fill="none" stroke-linecap="round" />
+                                <path class="eye-happy" d="M 37 29 Q 41.5 25.5 46 29" stroke="var(--face-details)"
+                                    stroke-width="2" fill="none" stroke-linecap="round" />
                             </g>
-                            <!-- Right Eye -->
                             <g class="cat-eye-group eye-right">
                                 <g class="eye-open">
-                                    <ellipse cx="58.5" cy="27.5" rx="5" ry="4.5" transform="rotate(6 58.5 27.5)" fill="var(--eye-color)" stroke="var(--stroke-color)" stroke-width="0.8" />
+                                    <ellipse cx="58.5" cy="27.5" rx="5" ry="4.5" transform="rotate(6 58.5 27.5)"
+                                        fill="var(--eye-color)" stroke="var(--stroke-color)" stroke-width="0.8" />
                                     <ellipse cx="58.5" cy="27.5" rx="1.6" ry="3.8" fill="#111111" />
                                     <circle cx="57" cy="25.5" r="1.2" fill="#ffffff" />
                                     <circle cx="60" cy="29.5" r="0.6" fill="#ffffff" />
                                 </g>
-                                <path class="eye-closed" d="M 54 28 Q 58.5 31.5 63 28" stroke="var(--face-details)" stroke-width="2" fill="none" stroke-linecap="round" />
-                                <path class="eye-happy" d="M 54 29 Q 58.5 25.5 63 29" stroke="var(--face-details)" stroke-width="2" fill="none" stroke-linecap="round" />
+                                <path class="eye-closed" d="M 54 28 Q 58.5 31.5 63 28" stroke="var(--face-details)"
+                                    stroke-width="2" fill="none" stroke-linecap="round" />
+                                <path class="eye-happy" d="M 54 29 Q 58.5 25.5 63 29" stroke="var(--face-details)"
+                                    stroke-width="2" fill="none" stroke-linecap="round" />
                             </g>
 
                             <!-- Muzzle -->
-                            <ellipse cx="50" cy="35.5" rx="6.5" ry="5" fill="var(--muzzle-color)" stroke="var(--stroke-color)" stroke-width="0.6" />
+                            <ellipse cx="50" cy="35.5" rx="6.5" ry="5" fill="var(--muzzle-color)"
+                                stroke="var(--stroke-color)" stroke-width="0.6" />
 
                             <!-- Nose -->
-                            <path d="M 48.5,34 L 51.5,34 L 50,36 Z" fill="var(--nose-color)" stroke="var(--stroke-color)" stroke-width="0.4" />
+                            <path d="M 48.5,34 L 51.5,34 L 50,36 Z" fill="var(--nose-color)"
+                                stroke="var(--stroke-color)" stroke-width="0.4" />
 
                             <!-- Mouth -->
                             <g class="cat-mouth-group">
-                                <path class="cat-mouth-closed" d="M 48,36.5 Q 49,38 50,36.5 Q 51,38 52,36.5" stroke="var(--face-details)" stroke-width="1.2" fill="none" stroke-linecap="round" />
-                                <ellipse class="cat-mouth-open" cx="50" cy="38.5" rx="2.2" ry="3" fill="#d63031" stroke="var(--face-details)" stroke-width="0.8" />
+                                <path class="cat-mouth-closed" d="M 48,36.5 Q 49,38 50,36.5 Q 51,38 52,36.5"
+                                    stroke="var(--face-details)" stroke-width="1.2" fill="none"
+                                    stroke-linecap="round" />
+                                <ellipse class="cat-mouth-open" cx="50" cy="38.5" rx="2.2" ry="3" fill="#d63031"
+                                    stroke="var(--face-details)" stroke-width="0.8" />
                                 <path class="cat-tongue" d="M 48.5 38 Q 50 40.5 51.5 38 Z" fill="#ffccd5" />
                             </g>
 
                             <!-- Whiskers -->
-                            <line x1="34" y1="35" x2="23" y2="33" stroke="var(--whisker-color)" stroke-width="1" stroke-linecap="round" />
-                            <line x1="34" y1="37" x2="21" y2="37" stroke="var(--whisker-color)" stroke-width="1" stroke-linecap="round" />
-                            <line x1="34" y1="39" x2="24" y2="41" stroke="var(--whisker-color)" stroke-width="1" stroke-linecap="round" />
-                            <line x1="66" y1="35" x2="77" y2="33" stroke="var(--whisker-color)" stroke-width="1" stroke-linecap="round" />
-                            <line x1="66" y1="37" x2="79" y2="37" stroke="var(--whisker-color)" stroke-width="1" stroke-linecap="round" />
-                            <line x1="66" y1="39" x2="76" y2="41" stroke="var(--whisker-color)" stroke-width="1" stroke-linecap="round" />
+                            <line x1="34" y1="35" x2="23" y2="33" stroke="var(--whisker-color)" stroke-width="1"
+                                stroke-linecap="round" />
+                            <line x1="34" y1="37" x2="21" y2="37" stroke="var(--whisker-color)" stroke-width="1"
+                                stroke-linecap="round" />
+                            <line x1="34" y1="39" x2="24" y2="41" stroke="var(--whisker-color)" stroke-width="1"
+                                stroke-linecap="round" />
+                            <line x1="66" y1="35" x2="77" y2="33" stroke="var(--whisker-color)" stroke-width="1"
+                                stroke-linecap="round" />
+                            <line x1="66" y1="37" x2="79" y2="37" stroke="var(--whisker-color)" stroke-width="1"
+                                stroke-linecap="round" />
+                            <line x1="66" y1="39" x2="76" y2="41" stroke="var(--whisker-color)" stroke-width="1"
+                                stroke-linecap="round" />
 
                             <!-- Forehead Stripes -->
-                            <path class="cat-patches forehead-stripe-mid" d="M 50,18 L 50,23" stroke="var(--patch-1-color)" stroke-width="1.8" stroke-linecap="round" style="display: var(--has-patches);"/>
-                            <path class="cat-patches forehead-stripe-left" d="M 45,19 Q 46.5,21 46.5,23" stroke="var(--patch-1-color)" stroke-width="1.4" stroke-linecap="round" fill="none" style="display: var(--has-patches);"/>
-                            <path class="cat-patches forehead-stripe-right" d="M 55,19 Q 53.5,21 53.5,23" stroke="var(--patch-1-color)" stroke-width="1.4" stroke-linecap="round" fill="none" style="display: var(--has-patches);"/>
+                            <path class="cat-patches forehead-stripe-mid" d="M 50,18 L 50,23"
+                                stroke="var(--patch-1-color)" stroke-width="1.8" stroke-linecap="round"
+                                style="display: var(--has-patches);" />
+                            <path class="cat-patches forehead-stripe-left" d="M 45,19 Q 46.5,21 46.5,23"
+                                stroke="var(--patch-1-color)" stroke-width="1.4" stroke-linecap="round" fill="none"
+                                style="display: var(--has-patches);" />
+                            <path class="cat-patches forehead-stripe-right" d="M 55,19 Q 53.5,21 53.5,23"
+                                stroke="var(--patch-1-color)" stroke-width="1.4" stroke-linecap="round" fill="none"
+                                style="display: var(--has-patches);" />
 
-                            <!-- Accessories inside Head Group so they animate together -->
+                            <!-- Accessories inside Head Group -->
                             <g class="cat-accessory accessory-hat">
-                                <ellipse cx="50" cy="10" rx="16" ry="4" fill="#2c3e50"/>
-                                <path d="M 38,10 C 38,0 42,-4 50,-6 C 58,-4 62,0 62,10 Z" fill="#2c3e50"/>
-                                <rect x="46" y="-8" width="8" height="3" rx="1" fill="#e74c3c"/>
+                                <ellipse cx="50" cy="10" rx="16" ry="4" fill="#2c3e50" />
+                                <path d="M 38,10 C 38,0 42,-4 50,-6 C 58,-4 62,0 62,10 Z" fill="#2c3e50" />
+                                <rect x="46" y="-8" width="8" height="3" rx="1" fill="#e74c3c" />
                             </g>
                             <g class="cat-accessory accessory-bow">
-                                <path d="M 30,12 L 22,6 L 22,18 Z" fill="#e74c3c"/>
-                                <path d="M 30,12 L 38,6 L 38,18 Z" fill="#e74c3c"/>
-                                <circle cx="30" cy="12" r="2.5" fill="#c0392b"/>
+                                <path d="M 30,12 L 22,6 L 22,18 Z" fill="#e74c3c" />
+                                <path d="M 30,12 L 38,6 L 38,18 Z" fill="#e74c3c" />
+                                <circle cx="30" cy="12" r="2.5" fill="#c0392b" />
                             </g>
                             <g class="cat-accessory accessory-glasses">
-                                <circle cx="41.5" cy="27.5" r="7" fill="none" stroke="#2c3e50" stroke-width="1.5"/>
-                                <circle cx="58.5" cy="27.5" r="7" fill="none" stroke="#2c3e50" stroke-width="1.5"/>
-                                <line x1="48.5" y1="27.5" x2="51.5" y2="27.5" stroke="#2c3e50" stroke-width="1.5"/>
-                                <line x1="34.5" y1="27.5" x2="30.5" y2="23.5" stroke="#2c3e50" stroke-width="1"/>
-                                <line x1="65.5" y1="27.5" x2="69.5" y2="23.5" stroke="#2c3e50" stroke-width="1"/>
+                                <circle cx="41.5" cy="27.5" r="7" fill="none" stroke="#2c3e50" stroke-width="1.5" />
+                                <circle cx="58.5" cy="27.5" r="7" fill="none" stroke="#2c3e50" stroke-width="1.5" />
+                                <line x1="48.5" y1="27.5" x2="51.5" y2="27.5" stroke="#2c3e50" stroke-width="1.5" />
+                                <line x1="34.5" y1="27.5" x2="30.5" y2="23.5" stroke="#2c3e50" stroke-width="1" />
+                                <line x1="65.5" y1="27.5" x2="69.5" y2="23.5" stroke="#2c3e50" stroke-width="1" />
                             </g>
                         </g>
                     </g>
 
-                    <!-- Side View Group (Visible only during walk state) -->
+                    <!-- Side View Group -->
                     <g class="cat-side-view">
-                        <!-- Tail -->
-                        <path class="cat-side-tail" d="M 17,45 C 7,42 6,24 15,19 C 21,19 20,24 16,24 C 11,24 12,37 19,40 Z" fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1.2" stroke-linejoin="round" />
-                        
-                        <!-- Back Paw Left (Backmost) -->
+                        <path class="cat-side-tail"
+                            d="M 17,45 C 7,42 6,24 15,19 C 21,19 20,24 16,24 C 11,24 12,37 19,40 Z"
+                            fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1.2"
+                            stroke-linejoin="round" />
                         <g class="cat-side-paw paw-back-left">
-                            <path d="M 28,45 C 24,45 20,53 22,62 C 24,70 27,76 29,78 C 32,78 33,72 31,66 C 30,60 31,52 32,45 Z" fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1" />
-                            <ellipse cx="28" cy="79" rx="4" ry="2.5" fill="var(--skin-paw)" stroke="var(--stroke-color)" stroke-width="0.8" />
+                            <path
+                                d="M 28,45 C 24,45 20,53 22,62 C 24,70 27,76 29,78 C 32,78 33,72 31,66 C 30,60 31,52 32,45 Z"
+                                fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1" />
+                            <ellipse cx="28" cy="79" rx="4" ry="2.5" fill="var(--skin-paw)" stroke="var(--stroke-color)"
+                                stroke-width="0.8" />
                         </g>
-
-                        <!-- Front Paw Left (Backmost) -->
                         <g class="cat-side-paw paw-front-left">
-                            <path d="M 68,45 C 66,54 64,62 66,72 C 67,76 70,78 73,78 C 75,78 76,74 75,68 C 74,60 74,52 74,45 Z" fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1" />
-                            <ellipse cx="68" cy="79" rx="4" ry="2.5" fill="var(--skin-paw)" stroke="var(--stroke-color)" stroke-width="0.8" />
+                            <path
+                                d="M 68,45 C 66,54 64,62 66,72 C 67,76 70,78 73,78 C 75,78 76,74 75,68 C 74,60 74,52 74,45 Z"
+                                fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1" />
+                            <ellipse cx="68" cy="79" rx="4" ry="2.5" fill="var(--skin-paw)" stroke="var(--stroke-color)"
+                                stroke-width="0.8" />
                         </g>
-
-                        <!-- Body (Side view profile) -->
-                        <path class="cat-side-body" d="M 20,48 C 18,36 30,30 45,34 C 55,36 68,30 78,42 C 82,48 76,58 66,58 C 50,58 35,58 24,56 C 20,55 20,52 20,48 Z" fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1.5" stroke-linejoin="round" />
-                        <!-- White belly/chest patch -->
-                        <path class="cat-side-chest" d="M 65,37 C 72,37 77,41 77,46 C 77,50 70,52 62,46 Z" fill="var(--chest-color)" stroke="var(--stroke-color)" stroke-width="0.8" />
-
-                        <!-- Back Paw Right (Foremost) -->
+                        <path class="cat-side-body"
+                            d="M 20,48 C 18,36 30,30 45,34 C 55,36 68,30 78,42 C 82,48 76,58 66,58 C 50,58 35,58 24,56 C 20,55 20,52 20,48 Z"
+                            fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1.5"
+                            stroke-linejoin="round" />
+                        <path class="cat-side-chest" d="M 65,37 C 72,37 77,41 77,46 C 77,50 70,52 62,46 Z"
+                            fill="var(--chest-color)" stroke="var(--stroke-color)" stroke-width="0.8" />
                         <g class="cat-side-paw paw-back-right">
-                            <path d="M 38,45 C 34,45 30,53 32,62 C 34,70 37,76 39,78 C 42,78 43,72 41,66 C 40,60 41,52 42,45 Z" fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1" />
-                            <ellipse cx="38" cy="79" rx="4" ry="2.5" fill="var(--skin-paw)" stroke="var(--stroke-color)" stroke-width="0.8" />
+                            <path
+                                d="M 38,45 C 34,45 30,53 32,62 C 34,70 37,76 39,78 C 42,78 43,72 41,66 C 40,60 41,52 42,45 Z"
+                                fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1" />
+                            <ellipse cx="38" cy="79" rx="4" ry="2.5" fill="var(--skin-paw)" stroke="var(--stroke-color)"
+                                stroke-width="0.8" />
                         </g>
-
-                        <!-- Front Paw Right (Foremost) -->
                         <g class="cat-side-paw paw-front-right">
-                            <path d="M 58,45 C 56,54 54,62 56,72 C 57,76 60,78 63,78 C 65,78 66,74 65,68 C 64,60 64,52 64,45 Z" fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1" />
-                            <ellipse cx="58" cy="79" rx="4" ry="2.5" fill="var(--skin-paw)" stroke="var(--stroke-color)" stroke-width="0.8" />
+                            <path
+                                d="M 58,45 C 56,54 54,62 56,72 C 57,76 60,78 63,78 C 65,78 66,74 65,68 C 64,60 64,52 64,45 Z"
+                                fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1" />
+                            <ellipse cx="58" cy="79" rx="4" ry="2.5" fill="var(--skin-paw)" stroke="var(--stroke-color)"
+                                stroke-width="0.8" />
                         </g>
-
-                        <!-- Head (Profile view) -->
                         <g class="cat-side-head">
-                            <!-- Ear -->
-                            <path d="M 72,25 L 78,10 L 84,22 Z" fill="url(#body-grad-local)" stroke="var(--stroke-color)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+                            <path d="M 72,25 L 78,10 L 84,22 Z" fill="url(#body-grad-local)"
+                                stroke="var(--stroke-color)" stroke-width="1.2" stroke-linecap="round"
+                                stroke-linejoin="round" />
                             <path d="M 74,23 L 78,13 L 82,20 Z" fill="var(--ear-inner)" />
-                            <!-- Head Base -->
-                            <path d="M 66,32 C 66,23 74,18 82,20 C 88,22 92,28 92,34 C 92,40 86,45 80,45 C 72,45 66,40 66,32 Z" fill="url(#head-grad-local)" stroke="var(--stroke-color)" stroke-width="1.5" stroke-linejoin="round" />
-                            
-                            <!-- Cheek (Blush) -->
+                            <path
+                                d="M 66,32 C 66,23 74,18 82,20 C 88,22 92,28 92,34 C 92,40 86,45 80,45 C 72,45 66,40 66,32 Z"
+                                fill="url(#head-grad-local)" stroke="var(--stroke-color)" stroke-width="1.5"
+                                stroke-linejoin="round" />
                             <circle cx="78" cy="34" r="2.5" fill="var(--blush-color)" opacity="0.7" />
-
-                            <!-- Eye -->
-                            <ellipse cx="84.5" cy="27.5" rx="2.5" ry="3.5" fill="var(--eye-color)" stroke="var(--stroke-color)" stroke-width="0.8" />
+                            <ellipse cx="84.5" cy="27.5" rx="2.5" ry="3.5" fill="var(--eye-color)"
+                                stroke="var(--stroke-color)" stroke-width="0.8" />
                             <ellipse cx="85" cy="27.5" rx="0.8" ry="3" fill="#111111" />
                             <circle cx="83.5" cy="25.5" r="0.6" fill="#ffffff" />
-                            <!-- Snout/Nose -->
-                            <path d="M 90,32 C 94,32 94,36 90,36 Z" fill="var(--muzzle-color)" stroke="var(--stroke-color)" stroke-width="0.6" />
+                            <path d="M 90,32 C 94,32 94,36 90,36 Z" fill="var(--muzzle-color)"
+                                stroke="var(--stroke-color)" stroke-width="0.6" />
                             <polygon points="91,32 93,32 92,34" fill="var(--nose-color)" />
-                            <!-- Whiskers -->
                             <line x1="91" y1="35" x2="98" y2="35" stroke="var(--whisker-color)" stroke-width="1" />
                             <line x1="90" y1="37" x2="97" y2="38" stroke="var(--whisker-color)" stroke-width="1" />
                         </g>
@@ -708,32 +1067,51 @@
     <!-- LOG MODAL (Symptom & Mood Logger) -->
     <div id="log-modal" class="modal-backdrop">
         <div class="modal-content">
-            <div class="modal-header" style="align-items: center;">
-                <div class="modal-date-container" style="display: flex; align-items: center; gap: 8px;">
-                    <span class="gold-title" style="margin-bottom: 0; border-left: 3px solid var(--gold-primary); padding-left: 10px;">Fecha:</span>
-                    <input type="date" id="modal-date-picker" style="background: #ffffff; border: 1.5px solid #000000; border-radius: 8px; color: var(--text-primary); font-family: inherit; font-size: 0.95rem; padding: 4px 8px; outline: none; font-weight: 600;">
+            <div class="modal-sheet-handle"></div>
+            <div class="modal-header">
+                <div class="modal-date-container">
+                    <span class="modal-date-label">Registro del día</span>
+                    <input type="date" id="modal-date-picker" class="modal-date-input">
                 </div>
-                <button id="btn-close-modal" class="close-btn">&times;</button>
+                <button id="btn-close-modal" class="close-btn" aria-label="Cerrar">&times;</button>
             </div>
             <div class="modal-body">
                 <!-- Flow selection -->
                 <div class="modal-section">
-                    <h4>Flujo de Período</h4>
+                    <h4>Intensidad del Flujo</h4>
                     <div class="flow-selector">
                         <button class="flow-btn" data-flow="none">
-                            <span class="flow-icon">⚪</span>
+                            <span class="flow-icon">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                                    stroke-width="1.8">
+                                    <circle cx="12" cy="12" r="8" stroke-dasharray="3 3" />
+                                </svg>
+                            </span>
                             <span class="flow-label">Ninguno</span>
                         </button>
                         <button class="flow-btn" data-flow="light">
-                            <span class="flow-icon">🩸</span>
+                            <span class="flow-icon">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                    <path d="M12 3.5l4.2 4.2a6 6 0 1 1-8.4 0L12 3.5z" opacity="0.55" />
+                                </svg>
+                            </span>
                             <span class="flow-label">Ligero</span>
                         </button>
                         <button class="flow-btn" data-flow="medium">
-                            <span class="flow-icon">🩸🩸</span>
+                            <span class="flow-icon">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                    <path d="M9.5 4.5l3.5 3.5a5 5 0 1 1-7 0l3.5-3.5z" opacity="0.75" />
+                                    <path d="M15.5 7.5l2.8 2.8a4 4 0 1 1-5.6 0l2.8-2.8z" />
+                                </svg>
+                            </span>
                             <span class="flow-label">Medio</span>
                         </button>
                         <button class="flow-btn" data-flow="heavy">
-                            <span class="flow-icon">🩸🩸🩸</span>
+                            <span class="flow-icon">
+                                <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                                </svg>
+                            </span>
                             <span class="flow-label">Abundante</span>
                         </button>
                     </div>
@@ -741,62 +1119,74 @@
 
                 <!-- Symptoms -->
                 <div class="modal-section">
-                    <h4>Síntomas</h4>
+                    <h4>Síntomas Físicos</h4>
                     <div class="checkbox-grid">
                         <label class="check-item">
                             <input type="checkbox" name="symptom" value="cramps">
-                            <span>⚡ Cólicos</span>
+                            <span class="chip-dot"></span>
+                            <span>Cólicos</span>
                         </label>
                         <label class="check-item">
                             <input type="checkbox" name="symptom" value="headache">
-                            <span>🧠 Dolor de Cabeza</span>
+                            <span class="chip-dot"></span>
+                            <span>Dolor de Cabeza</span>
                         </label>
                         <label class="check-item">
                             <input type="checkbox" name="symptom" value="bloating">
-                            <span>🎈 Hinchazón</span>
+                            <span class="chip-dot"></span>
+                            <span>Hinchazón</span>
                         </label>
                         <label class="check-item">
                             <input type="checkbox" name="symptom" value="fatigue">
-                            <span>💤 Fatiga</span>
+                            <span class="chip-dot"></span>
+                            <span>Fatiga</span>
                         </label>
                         <label class="check-item">
                             <input type="checkbox" name="symptom" value="breast-tenderness">
-                            <span>🌸 Sensibilidad</span>
+                            <span class="chip-dot"></span>
+                            <span>Sensibilidad</span>
                         </label>
                         <label class="check-item">
                             <input type="checkbox" name="symptom" value="acne">
-                            <span>✨ Acné</span>
+                            <span class="chip-dot"></span>
+                            <span>Brote / Acné</span>
                         </label>
                     </div>
                 </div>
 
                 <!-- Moods -->
                 <div class="modal-section">
-                    <h4>Estado de Ánimo</h4>
+                    <h4>Estado Emocional</h4>
                     <div class="checkbox-grid">
                         <label class="check-item mood">
                             <input type="radio" name="mood" value="happy">
-                            <span>😊 Feliz</span>
+                            <span class="chip-dot"></span>
+                            <span>Radiante / Feliz</span>
                         </label>
                         <label class="check-item mood">
                             <input type="radio" name="mood" value="calm">
-                            <span>😌 Tranquila</span>
+                            <span class="chip-dot"></span>
+                            <span>En Calma</span>
                         </label>
                         <label class="check-item mood">
                             <input type="radio" name="mood" value="sensitive">
-                            <span>🥺 Sensible</span>
+                            <span class="chip-dot"></span>
+                            <span>Sensible</span>
                         </label>
                         <label class="check-item mood">
                             <input type="radio" name="mood" value="irritable">
-                            <span>😠 Irritable</span>
+                            <span class="chip-dot"></span>
+                            <span>Irritable</span>
                         </label>
                         <label class="check-item mood">
                             <input type="radio" name="mood" value="tired">
-                            <span>😴 Cansada</span>
+                            <span class="chip-dot"></span>
+                            <span>Con Sueño</span>
                         </label>
                         <label class="check-item mood">
                             <input type="radio" name="mood" value="anxious">
-                            <span>😰 Ansiosa</span>
+                            <span class="chip-dot"></span>
+                            <span>Ansiosa</span>
                         </label>
                     </div>
                 </div>
@@ -804,11 +1194,13 @@
                 <!-- Notes -->
                 <div class="modal-section">
                     <h4>Notas Personales</h4>
-                    <textarea id="modal-notes" placeholder="Escribe cómo te sientes, notas de medicamentos u observaciones..."></textarea>
+                    <textarea id="modal-notes"
+                        placeholder="Escribe cómo te sientes hoy, antojos, descanso o cualquier observación..."></textarea>
                 </div>
             </div>
             <div class="modal-footer">
-                <button id="btn-delete-log" class="action-btn danger small outline" style="margin-right: auto;">Eliminar Registro</button>
+                <button id="btn-delete-log" class="action-btn danger small outline"
+                    style="margin-right: auto;">Eliminar</button>
                 <button id="btn-save-log" class="action-btn gold-full">Guardar Registro</button>
             </div>
         </div>
@@ -817,22 +1209,26 @@
     <!-- UPDATE MODAL -->
     <div id="update-modal" class="modal-backdrop">
         <div class="modal-content">
+            <div class="modal-sheet-handle"></div>
             <div class="modal-header">
-                <h3 class="gold-title">✨ Actualización Disponible</h3>
+                <h3 class="gold-title">Nueva Versión Disponible</h3>
                 <button id="btn-close-update-modal" class="close-btn">&times;</button>
             </div>
             <div class="modal-body">
-                <p style="color: #c5a880; font-weight: 500; font-size: 1.1rem; margin-bottom: 10px;">¡Hay una nueva versión de Luna disponible!</p>
-                <div style="background: rgba(197, 168, 128, 0.1); border: 1px solid rgba(197, 168, 128, 0.2); border-radius: 8px; padding: 12px; margin-bottom: 15px;">
-                    <p style="font-size: 0.9rem; color: #a0a0a8; margin-bottom: 5px;"><strong>Versión:</strong> <span id="update-version-label">v1.0.0</span></p>
-                    <p style="font-size: 0.9rem; color: #a0a0a8; margin: 0;"><strong>Novedades:</strong></p>
-                    <p id="update-whatsnew-label" style="font-size: 0.85rem; color: #e0e0e0; margin: 5px 0 0 0; white-space: pre-wrap; font-style: italic;">Mejoras generales.</p>
+                <p class="update-lead">Hay una nueva actualización de Ciserli lista para instalar.</p>
+                <div class="update-notes-box">
+                    <p class="update-meta-row"><strong>Versión:</strong> <span id="update-version-label">v1.0.0</span>
+                    </p>
+                    <p class="update-meta-row"><strong>Novedades:</strong></p>
+                    <p id="update-whatsnew-label" class="update-whatsnew-text">Mejoras generales.</p>
                 </div>
-                <p style="font-size: 0.8rem; color: #808088; margin: 0 0 10px 0;">La descarga se iniciará en tu navegador web. Una vez finalizada, abre el archivo descargado para instalar la actualización.</p>
+                <p class="helper-text">La descarga comenzará automáticamente. Al finalizar, abre el instalador para
+                    actualizar tu aplicación sin perder tus datos.</p>
             </div>
             <div class="modal-footer">
-                <button id="btn-close-update-action" class="action-btn outline small" style="margin-right: auto;">Después</button>
-                <button id="btn-download-update" class="action-btn gold-full">Descargar e Instalar</button>
+                <button id="btn-close-update-action" class="action-btn outline small" style="margin-right: auto;">Más
+                    tarde</button>
+                <button id="btn-download-update" class="action-btn gold-full">Actualizar Ahora</button>
             </div>
         </div>
     </div>
@@ -843,4 +1239,5 @@
     <!-- Core Script -->
     <script src="app.js"></script>
 </body>
+
 </html>

@@ -1,6 +1,6 @@
 {
-  "versionCode": 35,
-  "versionName": "1.6.8",
+  "versionCode": 36,
+  "versionName": "2.0.0",
   "apkUrl": "https://raw.githubusercontent.com/sergiodhernandez/Ciserli-control/main/app-debug.apk",
-  "whatsNew": "✨ Rediseño Adorable de Sheshe 🐱\n\n• ¡Nuevo aspecto y colores de alto contraste para evitar siluetas negras!\n• Mejillas rosadas y ojos más expresivos con contornos definidos.\n• Sincronización completa dentro de la app y como mascota flotante."
+  "whatsNew": "Rediseño Editorial y Mejoras de Rendimiento:\n\n• Interfaz rediseñada con estética Warm Ivory & Champagne.\n• Tipografía editorial de alta legibilidad (Cormorant Garamond y Plus Jakarta Sans).\n• Iconografía vectorial SVG en toda la navegación y herramientas.\n• Animaciones fluidas con física de resorte y elevación por capas.\n• Optimización de memoria, sincronización y seguimiento de ciclo íntimo."
 }
